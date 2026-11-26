@@ -1,127 +1,154 @@
 <!DOCTYPE html>
-<Html lang="ko">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>개인 이력서</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header>
-            <h1 class="activity-name">활동명: by</h1>
-            <p class="affiliation">소속: 상명대학교 소프트웨어학과 1학년</p>
-            <p class="bio">한 줄 소개: 경영(회계,재무관리)과 데이터 분석에 관심이 있습니다. </p>
-            <p class="github-link">GitHub: <a href="https://github.com/0710leeboyoung-tech/wep" target="_blank" rel="noopener noreferrer">GitHub 프로필 바로가기</a>
-            
-            </p>
-        </header>
-        <section>
-            <h2>실적</h2>
-                <table>
-                    <tr>
-                        <th class="col-data">시기</th>
-                        <th class="col-category">분류</th>
-                        <th class="col-content">내용</th>
-                        <th class="col-role">역할</th>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>달빛카페 메뉴판</title>
+    <link rel="stylesheet" href="cafe.css">
+</head>
+<body>
+    <header class="site-header">
+        <svg class="moon-art" viewBox="0 0 320 260" role="img"
+             aria-label="금빛 달 위에서 토끼 두 마리가 절구에 떡방아를 찧는 그림">
+            <defs>
+                <!-- 달: 금색 그라데이션 -->
+                <radialGradient id="moonGold" cx="36%" cy="30%" r="85%">
+                    <stop offset="0%" stop-color="#FFF6C8"/>
+                    <stop offset="35%" stop-color="#FFE27A"/>
+                    <stop offset="70%" stop-color="#F2B93B"/>
+                    <stop offset="100%" stop-color="#C98A12"/>
+                </radialGradient>
+                <!-- 달 둘레의 반짝이는 빛 번짐 -->
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="55%" stop-color="#FFE27A" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#FFE27A" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="mortarWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#A9714A"/>
+                    <stop offset="100%" stop-color="#6B4129"/>
+                </linearGradient>
+                <!-- 반짝이는 별 모양 -->
+                <path id="sparkle" d="M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2 Z"/>
+            </defs>
 
-                    </tr>
-                    <tr>
-                        <td class="col-date">2026.01</td>
-                        <td class="col-category">수상</td>
-                        <td>고등학교 3년 근면상</td>
-                        <td class="col-role">학생</td>
+            <!-- 빛 번짐 -->
+            <circle cx="160" cy="138" r="128" fill="url(#moonGlow)"/>
+            <!-- 달 -->
+            <circle cx="160" cy="138" r="104" fill="url(#moonGold)"/>
+            <!-- 달 표면의 은은한 크레이터 -->
+            <circle cx="104" cy="82" r="12" fill="#C98A12" opacity="0.22"/>
+            <circle cx="228" cy="96" r="9" fill="#C98A12" opacity="0.22"/>
+            <circle cx="206" cy="58" r="6" fill="#C98A12" opacity="0.2"/>
+            <!-- 달 윗부분의 하이라이트 -->
+            <ellipse cx="125" cy="62" rx="34" ry="15" fill="#FFFFFF" opacity="0.35" transform="rotate(-28 125 62)"/>
 
-                    </tr>
-                    <tr>
-                        <td class="col-date">2025.08</td>
-                        <td class="col-category">자격</td>
-                        <td>ERP 인사정보관리사 2급</td>
-                        <td class="col-role">학생</td>
+            <!-- 반짝이는 별 -->
+            <use href="#sparkle" x="38" y="44" fill="#FFF6C8"/>
+            <use href="#sparkle" x="290" y="64" fill="#FFF6C8" transform="translate(290 64) scale(0.8) translate(-290 -64)"/>
+            <use href="#sparkle" x="274" y="214" fill="#FFE27A" transform="translate(274 214) scale(0.7) translate(-274 -214)"/>
+            <use href="#sparkle" x="26" y="170" fill="#FFE27A" transform="translate(26 170) scale(0.6) translate(-26 -170)"/>
+            <use href="#sparkle" x="168" y="18" fill="#FFF6C8" transform="translate(168 18) scale(0.55) translate(-168 -18)"/>
 
-                    </tr>
-                    <tr>
-                        <td class="col-date">2025.08</td>
-                        <td class="col-category">자격</td>
-                        <td>ERP 회계정보관리사 2급</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-                    <tr>
-                        <td class="col-date">2025.07</td>
-                        <td class="col-category">수상</td>
-                        <td>교내 인성브랜드 타종 만들기 대회(장려상 3위)</td>
-                        <td class="col-role">학생</td>   
-                    </tr>
-                    <tr>
-                        <td class="col-date">2025.04</td>
-                        <td class="col-category">자격</td>
-                        <td>AT(Accounting Technician) FAT 1급</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-                    <tr>
-                        <td class="col-date">2024.12</td>
-                        <td class="col-category">수상</td>
-                        <td>꿈을 담는 수레 쓰기 대회(3위)</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-                    <tr>
-                        <td class="col-date">2024.08</td>
-                        <td class="col-category">자격</td>
-                        <td>GTQ(그래픽기술자격 일러스트) 1급</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-                    <tr>
-                        <td class="col-date">2024.04</td>
-                        <td class="col-category">자격</td>
-                        <td>컴퓨터활용능력 2급</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-                    <tr>
-                        <td class="col-date">2024.02</td>
-                        <td class="col-category">자격</td>
-                        <td>전산회계 1급</td>
-                        <td class="col-role">학생</td>
-                    </tr>
-            </table>
+            <!-- 절굿공이 (뒤쪽) -->
+            <line x1="130" y1="112" x2="152" y2="188" stroke="#7A4B2E" stroke-width="8" stroke-linecap="round"/>
+            <line x1="190" y1="112" x2="168" y2="188" stroke="#7A4B2E" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- 왼쪽 토끼 -->
+            <g>
+                <ellipse cx="108" cy="198" rx="26" ry="32" fill="#FFF8E7"/>
+                <circle cx="108" cy="156" r="19" fill="#FFF8E7"/>
+                <ellipse cx="99" cy="126" rx="5.5" ry="18" fill="#FFF8E7" transform="rotate(-10 99 126)"/>
+                <ellipse cx="117" cy="126" rx="5.5" ry="18" fill="#FFF8E7" transform="rotate(10 117 126)"/>
+                <ellipse cx="99" cy="127" rx="2.4" ry="12" fill="#F5B7C3" transform="rotate(-10 99 127)"/>
+                <ellipse cx="117" cy="127" rx="2.4" ry="12" fill="#F5B7C3" transform="rotate(10 117 127)"/>
+                <circle cx="112" cy="155" r="2.2" fill="#2B2B3A"/>
+                <ellipse cx="116" cy="162" rx="3" ry="2" fill="#F5A3B2"/>
+                <circle cx="84" cy="206" r="9" fill="#FFFFFF"/>
+                <line x1="124" y1="184" x2="138" y2="138" stroke="#FFF8E7" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="138" cy="136" r="5" fill="#FFF8E7"/>
+            </g>
+
+            <!-- 오른쪽 토끼 -->
+            <g>
+                <ellipse cx="212" cy="198" rx="26" ry="32" fill="#FFF8E7"/>
+                <circle cx="212" cy="156" r="19" fill="#FFF8E7"/>
+                <ellipse cx="203" cy="126" rx="5.5" ry="18" fill="#FFF8E7" transform="rotate(-10 203 126)"/>
+                <ellipse cx="221" cy="126" rx="5.5" ry="18" fill="#FFF8E7" transform="rotate(10 221 126)"/>
+                <ellipse cx="203" cy="127" rx="2.4" ry="12" fill="#F5B7C3" transform="rotate(-10 203 127)"/>
+                <ellipse cx="221" cy="127" rx="2.4" ry="12" fill="#F5B7C3" transform="rotate(10 221 127)"/>
+                <circle cx="208" cy="155" r="2.2" fill="#2B2B3A"/>
+                <ellipse cx="204" cy="162" rx="3" ry="2" fill="#F5A3B2"/>
+                <circle cx="236" cy="206" r="9" fill="#FFFFFF"/>
+                <line x1="196" y1="184" x2="182" y2="138" stroke="#FFF8E7" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="182" cy="136" r="5" fill="#FFF8E7"/>
+            </g>
+
+            <!-- 절구 -->
+            <path d="M128,186 L192,186 L184,230 Q160,240 136,230 Z" fill="url(#mortarWood)"/>
+            <ellipse cx="160" cy="186" rx="32" ry="7" fill="#8A5634"/>
+            <ellipse cx="160" cy="185" rx="26" ry="4.5" fill="#F6E7C8"/>
+            <!-- 절굿공이 머리 (절구 안) -->
+            <circle cx="152" cy="186" r="5" fill="#7A4B2E"/>
+            <circle cx="168" cy="186" r="5" fill="#7A4B2E"/>
+        </svg>
+        <h1>달빛카페</h1>
+        <p class="tagline">달 위의 토끼가 떡방아를 찧는 카페</p>
+    </header>
+
+    <main>
+        <!-- 메뉴 -->
+        <section class="panel" aria-labelledby="menu-title">
+            <h2 id="menu-title">메뉴</h2>
+
+            <label class="sr-only" for="search">메뉴 검색</label>
+            <input id="search" type="search" placeholder="메뉴 검색 (이름 또는 분류)" autocomplete="off">
+
+            <div class="category-bar" role="group" aria-label="분류">
+                <button type="button" class="category-btn" data-category="전체" aria-pressed="true">전체</button>
+                <button type="button" class="category-btn" data-category="커피" aria-pressed="false">커피</button>
+                <button type="button" class="category-btn" data-category="라떼" aria-pressed="false">라떼</button>
+                <button type="button" class="category-btn" data-category="논커피" aria-pressed="false">논커피</button>
+            </div>
+
+            <ul id="menu-list" class="menu-list"></ul>
+            <p id="menu-empty" class="empty" hidden>검색 결과가 없어요</p>
         </section>
 
-        <section>
-            <h2>이번 학기 수강 과목 (2026-2학기)</h2>
-            <ul class="course-list">
-                <li>컴퓨터프로그래밍II (전공)</li>
-                <li>컴퓨터프로그래밍실습II (전공)</li>
-                <li><a href="#f-05">웹프로그래밍 및 AI에이전트 활용 (전공)</a></li>
-                <li>실용한자한문 (교양)</li>
-                <li>사고와 표현 (교양)</li>
-                <li>문제해결과 인공지능 (교양)</li>
-                <li>English for Academic Purposes (교양)</li>
-
-            </ul>
+        <!-- 담은 메뉴 + 합계 -->
+        <section class="panel" aria-labelledby="cart-title">
+            <h2 id="cart-title">담은 메뉴</h2>
+            <ul id="cart-list" class="cart-list"></ul>
+            <p id="cart-empty" class="empty">아직 담은 메뉴가 없어요</p>
+            <p id="total" class="total">합계: 0원</p>
         </section>
-        <section id="f-05">
-        <h2>웹프로그래밍 및 AI에이전트 활용 주차별 실습</h2>
-        <ul class="week-list">
-            <li class="done">1주차: <span>오티</span></li>
-            <li class="done">2주차: <a href="2주차.html">2주차 실습 과제 페이지</a></li>
-            <li class="done">3주차: <a href="Untitled-1.html">3주차 실습 과제 페이지</a></li>
-            <li class="done">4주차: <span>추석</span></li>
-            <li class="done">5주차: <a href="5주차.html">5주차 실습 과제 페이지</a></li>
-            <li class="done">6주차: <a href="byl(표).html">6주차 실습 과제 페이지</a></li>
-            <li class="done">7주차: <a href="by1015.html">7주차 실습 과제 페이지</a></li>
 
-            <li class="planned">8주차: <span>예정</span></li>
-            <li class="planned">9주차: <span>예정</span></li>
-            <li class="planned">10주차: <span>예정</span></li>
-            <li class="planned">11주차: <span>예정</span></li>
-            <li class="planned">12주차: <span>예정</span></li>
-            <li class="planned">13주차: <span>예정</span></li>
-            <li class="planned">14주차: <span>예정</span></li>
-            <li class="planned">15주차: <span>예정</span></li>
-        </ul>
-    </section>
+        <!-- 후기 -->
+        <section class="panel" aria-labelledby="review-title">
+            <h2 id="review-title">후기</h2>
+            <form id="review-form" novalidate>
+                <div class="field">
+                    <label for="nickname">닉네임 <span class="hint">(10자 이내)</span></label>
+                    <input id="nickname" type="text" maxlength="10" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="review-text">후기 <span class="hint">(100자 이내)</span></label>
+                    <textarea id="review-text" rows="3" maxlength="100"></textarea>
+                    <p class="counter"><span id="review-count">0</span>/100</p>
+                </div>
+                <p id="review-error" class="error" role="alert" hidden></p>
+                <button type="submit" class="primary-btn">후기 등록</button>
+            </form>
 
-    <!-- footer 영역 (F-06) -->
-    <footer>
+            <ul id="review-list" class="review-list"></ul>
+            <p id="review-empty" class="empty">아직 후기가 없어요. 첫 후기를 남겨 주세요.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>달빛카페</p>
         <p>최종 수정일: 2026-11-12</p>
     </footer>
+
+    <script src="cafe.js"></script>
 </body>
-</HTML>
+</html>
