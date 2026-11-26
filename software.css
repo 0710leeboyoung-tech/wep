@@ -1,0 +1,107 @@
+/* 소프트웨어학과 임시 홈페이지 (모바일 우선) */
+
+:root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --line: #dde3ee;
+    --text: #1f2937;
+    --muted: #5b6678;
+    --brand: #1d4ed8;
+    --brand-dark: #142f73;
+    --notice-bg: #fff4cc;
+    --notice-text: #5c4300;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.temp-banner {
+    margin: 0;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--notice-text);
+    background: var(--notice-bg);
+}
+
+.site-header {
+    padding: 40px 16px;
+    text-align: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+}
+
+.site-header h1 { margin: 0; font-size: 2rem; }
+
+.site-header p { margin: 4px 0 0; opacity: 0.85; }
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-weight: 600;
+    color: var(--brand-dark);
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible { background: var(--bg); }
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 8px 16px;
+}
+
+section {
+    margin: 16px 0;
+    padding: 20px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    scroll-margin-top: 120px; /* 고정 메뉴에 제목이 가리지 않게 */
+}
+
+section h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: var(--brand-dark);
+}
+
+.pending { margin: 0; color: var(--muted); }
+
+.site-footer {
+    padding: 20px 16px 32px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.site-footer p { margin: 2px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
