@@ -1,58 +1,1866 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>소프트웨어학과 (임시 홈페이지)</title>
-    <link rel="stylesheet" href="software.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>(주)펜테크 | 지붕·외벽·바닥 건물 보수</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <p class="temp-banner">학생이 만든 실습용 임시 페이지입니다. 학과의 공식 홈페이지가 아닙니다.</p>
+<body data-page="home">
+  <!-- 이 파일 하나에 모든 페이지가 들어 있다. 주소 끝(#roof, #faq/download 등)에 따라 한 페이지만 보인다 (js/script.js의 "페이지 바꾸기").
+       원래 페이지별 파일은 ../pentech 폴더에 그대로 있다. (2026-12-15 합침) -->
+  <header class="site-header" id="header"></header>
 
-    <header class="site-header">
-        <h1>소프트웨어학과</h1>
-        <p>임시 홈페이지</p>
-    </header>
+  <main id="main">
+    <!-- =============== (주)펜테크 | 지붕·외벽·바닥 건물 보수 (#home) =============== -->
+    <div class="page page-home" data-page="home" data-title="(주)펜테크 | 지붕·외벽·바닥 건물 보수">
+    <h1 class="hidden">(주)펜테크</h1>
 
-    <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#about">학과 소개</a>
-        <a href="#curriculum">교육과정</a>
-        <a href="#faculty">교수진</a>
-        <a href="#notice">공지사항</a>
-        <a href="#contact">문의</a>
+    <!-- 첫 화면: 원래 사이트의 대표 사진 3장 -->
+    <section class="hero" aria-label="대표 사진">
+      <div class="wrap">
+        <div class="slides">
+          <div class="slide on">
+            <picture>
+              <source media="(max-width: 720px)" srcset="https://www.pentech.kr/images/main/s01_01_mo.webp">
+              <img src="https://www.pentech.kr/images/main/s01_01_pc.webp" alt="">
+            </picture>
+            <div class="slide-text">
+              <h2>표면을 넘어,<br>가치까지 완성하다.</h2>
+              <p>산업 현장을 위한 정밀 페인트 솔루션기술 기반의<br>차별화된 품질로 더 견고한 내일을 만듭니다.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <picture>
+              <source media="(max-width: 720px)" srcset="https://www.pentech.kr/images/main/s01_02_mo.webp">
+              <img src="https://www.pentech.kr/images/main/s01_02_pc.webp" alt="">
+            </picture>
+            <div class="slide-text">
+              <h2>혁신적인 공법으로,<br>더 안전한 세상에 색을 입히다</h2>
+              <p>펜테크의 기술은 공간의 품질을 높이고<br>사람들의 일상에 편안함과 행복을 더합니다.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <picture>
+              <source media="(max-width: 720px)" srcset="https://www.pentech.kr/images/main/s01_03_mo.webp">
+              <img src="https://www.pentech.kr/images/main/s01_03_pc.webp" alt="">
+            </picture>
+            <div class="slide-text">
+              <h2>일반 수성 · 실리콘 발수 페인트와<br>차별화된 고탄성 구조</h2>
+              <p>미세 균열 위에서도 연속적인 방수막 형성<br>자외선(UV), 비, 오염에 강한 외벽 전용 설계</p>
+            </div>
+          </div>
+
+          <div class="slide-controls">
+            <button type="button" class="slide-prev" aria-label="이전 사진">&lsaquo;</button>
+            <div class="dots">
+              <button type="button" aria-label="1번 사진"></button>
+              <button type="button" aria-label="2번 사진"></button>
+              <button type="button" aria-label="3번 사진"></button>
+            </div>
+            <button type="button" class="slide-next" aria-label="다음 사진">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 회사소개: 원래 사이트의 글과 사진 -->
+    <section class="about-section">
+      <!-- 회색 로고 그림: 글 뒤에 겹치지 않게 오른쪽 아래 구석으로 옮겼다 (2026-12-14 요청) -->
+      <img class="about-symbol" src="https://www.pentech.kr/images/main/s02_bg.webp" alt="">
+      <div class="wrap about-in">
+        <div class="about-title">
+          <p class="marker">회사소개</p>
+          <!-- 2026-12-14: 제목이 사진 위로 넘어가 흰 글씨로 겹치던 것을 없앴다. 세 줄로 나눠 왼쪽 칸에만 둔다 -->
+          <h2 class="big-title">건설보수를 <br>전문으로 하는 기업 <br>㈜펜테크</h2>
+          <!-- 원래 사이트처럼 CEO 인사말 페이지로 -->
+          <a class="more" href="#ceo">자세히 보기</a>
+        </div>
+        <div class="about-photo">
+          <img src="https://www.pentech.kr/images/main/s02_01.webp" alt="지붕을 새로 칠한 아파트 단지를 위에서 본 모습">
+        </div>
+        <!-- 2026-12-14 요청으로 원래 글을 줄였다. 원래 문장에 있는 말만 썼다.
+             원문: "정확한 공법과 검증된 기술력으로 건축물에 새로운 가치를 더하고, 안전한 주거 환경과 지속가능한 미래 공간을 만들어갑니다."
+                   "9건의 특허 공법을 기반으로 한 루프가드 · 차열방수 · 외벽방수도장 기술은 노후 건축물에 새 생명을 부여하며 …" -->
+        <!-- 2026-12-14: 왼쪽 제목과 모양을 맞췄다 (작은 파란 제목 + 세 줄 + 아래 한 줄). 글은 더 줄였다 -->
+        <div class="about-text">
+          <p class="marker">기술공법</p>
+          <p class="about-lead">정확한 공법과 <br>검증된 기술력으로 <br>새로운 가치를 더합니다</p>
+          <ul class="about-tags">
+            <li>루프가드</li><li>차열방수</li><li>외벽방수도장</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술공법: 왼쪽 공법 이름을 누르면 오른쪽 카드가 바뀐다 -->
+    <section class="tech-section">
+      <div class="wrap tech-in">
+        <div class="tech-left">
+          <p class="marker">기술공법</p>
+          <h2 class="big-title">특허 공법으로 주거의<br>안전과 건축물의<br>새로운 가치를 완성합니다</h2>
+          <!-- 원래 사이트처럼 첫 공법(루프가드) 페이지로 -->
+          <a class="more" href="#roof">자세히 보기</a>
+          <ul class="tech-names">
+            <li><button type="button">루프가드 (지붕방수)</button></li>
+            <li><button type="button">월터가드 (외벽보수방수)</button></li>
+            <li><button type="button">펜터가드 (지하주차장 포장)</button></li>
+            <li><button type="button">로드가드 (미끄럼방지 포장)</button></li>
+            <li><button type="button">폴리우레아 (친환경 방수재)</button></li>
+          </ul>
+        </div>
+        <div class="tech-right">
+          <div class="tech-track">
+            <article class="tech-card">
+              <span>5대 하자 문제를 한 번에 해결하도록 설계된 복합 방수 시스템</span>
+              <h3>루프가드 (지붕방수)</h3>
+              <img src="https://www.pentech.kr/images/main/s03_01.webp" alt="">
+              <p>노후 옥상에서는 아래와 같은 문제가 반복적으로 발생합니다. 이는 부적절한 공법 선택, 부실 시공, 그리고 연간 50℃ 이상에 달하는 온도차로 인한 기존 도막 방수층의 열화·파단이 주요 원인입니다.</p>
+              <a class="more" href="#roof">자세히 보기</a>
+            </article>
+            <article class="tech-card">
+              <span>고탄성 방수 페인트의 성능</span>
+              <h3>월터가드 (외벽보수방수)</h3>
+              <img src="https://www.pentech.kr/images/main/s03_02.webp" alt="">
+              <p>외벽 하자는 미관 문제가 아닌, 구조 안전의 신호입니다. 외벽 하자는 단순한 도장 손상이 아니라 누수와 구조 내구성 저하로 직결되는 문제입니다.</p>
+              <a class="more" href="#wall">자세히 보기</a>
+            </article>
+            <article class="tech-card">
+              <span>고강도 바닥 포장 시스템</span>
+              <h3>펜터가드 (지하주차장 포장)</h3>
+              <img src="https://www.pentech.kr/images/main/s03_03.webp" alt="">
+              <p>지하주차장은 건물 중 가장 가혹한 사용 환경입니다. 지하주차장 바닥은 차량 하중, 타이어 마찰, 오염물, 습기 등으로 인해 지속적인 손상과 안전 문제가 발생합니다.</p>
+              <a class="more" href="#penter">자세히 보기</a>
+            </article>
+            <article class="tech-card">
+              <span>미끄러움으로 인한 위험 요소 완벽 제거!</span>
+              <h3>로드가드 (미끄럼방지 포장)</h3>
+              <img src="https://www.pentech.kr/images/main/s03_04.webp" alt="">
+              <p>지하주차장, 아파트 단지내 교차로, 어린이 보호구역, 학교 운동장 스탠실까지! 미끄럼사고로부터 고객을 안전하게 지켜드립니다.</p>
+              <a class="more" href="#road">자세히 보기</a>
+            </article>
+            <article class="tech-card">
+              <span>분사 후 수십 초 내 즉시 경화</span>
+              <h3>폴리우레아 (친환경 방수재)</h3>
+              <img src="https://www.pentech.kr/images/main/s03_05.webp" alt="">
+              <p>왜 기존 도막방수는 한계에 부딪힐까요? 기존 방수 공법은 시공 환경과 시간 제약으로 인해 다양한 현장에서 근본적인 한계를 드러내고 있습니다.</p>
+              <a class="more" href="#polyurea">자세히 보기</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 시공사례: 종류 버튼 + 넘어가는 영상 -->
+    <section class="video-section">
+      <div class="wrap">
+        <div class="video-head">
+          <p class="marker">시공사례</p>
+          <h2 class="big-title">다양한 연구 개발로<br>펜테크의 차별화된<br>공법을 실용화합니다.</h2>
+          <a class="more" href="#cases">자세히 보기</a>
+        </div>
+        <div class="case-tabs" id="vtabs" role="group" aria-label="영상 종류 고르기"></div>
+        <div class="vslider">
+          <div class="vview"><ul class="videos vtrack" id="vtrack"></ul></div>
+          <div class="vctrl">
+            <button type="button" class="vprev" aria-label="이전 영상">&lsaquo;</button>
+            <span id="vpage" aria-live="polite"></span>
+            <button type="button" class="vnext" aria-label="다음 영상">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 에어레카 프로젝트 50
+         출처: 옥상남TV 영상 b615Dmhrm4k(출범식)과 XQ4YYhC5gVc(프로젝트 50)의 설명글, 2026-12-14 확인
+         신청 버튼은 이 사이트의 신청 페이지(apply.html)로 간다 -->
+    <section class="p50-section" id="home-p50" aria-labelledby="p50-title">
+      <div class="wrap p50-in">
+        <div class="p50-text">
+          <p class="p50-badge">2027년 외벽 공사 예정 단지</p>
+          <h2 id="p50-title">에어레카 프로젝트 <em>50</em></h2>
+          <p class="p50-lead">선정된 50개 단지에 <strong>1차 서비스 무료</strong></p>
+          <div class="p50-btns">
+            <a class="btn p50-apply" href="#apply">프로젝트 50 신청하기</a>
+            <a class="more" href="#inspect">진단 방법 보기</a>
+          </div>
+        </div>
+        <a class="p50-video" href="https://youtu.be/b615Dmhrm4k" target="_blank" rel="noopener">
+          <span class="p50-thumb">
+            <img src="https://img.youtube.com/vi/b615Dmhrm4k/maxresdefault.jpg" alt="" loading="lazy">
+            <span class="p50-play" aria-hidden="true"></span>
+          </span>
+          <span class="p50-cap"><b>에어레카 출범 현장 영상</b><small>옥상남TV · 1분 50초 · 유튜브에서 열림</small></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 상담 문의: 숫자 두 칸 -->
+    <section class="ask-section" id="ask">
+      <div class="wrap ask-in">
+       <div class="ask-info">
+        <p class="marker">상담 문의</p>
+        <h2 class="big-title">전화나 온라인으로<br>편하게 문의하세요</h2>
+        <ul class="ask-list">
+          <!-- 2026-12-14 요청: 숫자(9건, 92곳) 대신 누르면 해당 페이지로 넘어가는 칸으로 바꿨다.
+               회사 설립, 전화 상담 칸은 그전에 요청으로 뺐다 -->
+          <li><a href="#cert"><span>특허 공법</span><b>특허 및 인증 보기</b><i aria-hidden="true">→</i></a></li>
+          <li><a href="#partner"><span>협약사</span><b>협약사 리스트 보기</b><i aria-hidden="true">→</i></a></li>
+        </ul>
+        <!-- 상담·협약 문의는 시공문의 페이지 양식으로 넘어간다 (2026-12-14 요청: 메인 안에서 열지 않기)
+             에어레카 프로젝트 50 신청은 위 프로젝트 50 칸의 apply.html에서 따로 받는다 -->
+        <div class="ask-btns">
+          <a class="btn call" href="#inquiry/estimate">상담 신청하기</a>
+          <a class="btn" href="#inquiry/partner">협약 문의하기</a>
+          <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+        </div>
+       </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 루프가드 (지붕방수) | (주)펜테크 (#roof) =============== -->
+    <div class="page page-roof" data-page="roof" data-title="루프가드 (지붕방수) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-roof">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">루프가드 (지붕방수)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo1.svg" alt="">
+        루프가드 (지붕방수)
+      </h1>
+    </div>
+
+    <!-- 페이지 안 바로가기 (수정 요청 5번). 글과 사진, 표는 모두 원래 사이트 루프가드 페이지 그대로 -->
+    <nav class="tech-jump" aria-label="이 페이지 바로가기">
+      <ul class="wrap">
+        <li><a href="#roof/about">공법 소개</a></li>
+        <li><a href="#roof/key">핵심 기술</a></li>
+        <li><a href="#roof/process">시공 과정</a></li>
+        <li><a href="#roof/cases">적용 사례</a></li>
+        <li><a href="#roof/test">시험·특허</a></li>
+      </ul>
     </nav>
 
-    <main>
-        <section id="about">
-            <h2>학과 소개</h2>
-            <p class="pending">학과 소개 글을 준비 중입니다.</p>
-        </section>
+    <!-- 1. 공법 소개 -->
+    <section class="tech-part" id="roof-about">
+      <div class="wrap">
+        <p class="tech-kicker">공법 소개</p>
+        <h2 class="tech-h">노후 옥상(지붕), <em>왜 문제가 반복될까요?</em></h2>
+        <p class="tech-lead">노후 옥상에서는 아래와 같은 문제가 반복적으로 발생합니다. 이는 부적절한 공법 선택, 부실 시공, 그리고 연간 50℃ 이상에 달하는 온도차로 인한 기존 도막 방수층의 열화·파단이 주요 원인입니다. 최근 태풍·폭우·폭설 등 이상기후로 옥상 방수의 중요성은 더욱 커지고 있습니다.</p>
 
-        <section id="curriculum">
-            <h2>교육과정</h2>
-            <p class="pending">교육과정 안내를 준비 중입니다.</p>
-        </section>
+        <h3 class="tech-sub">지붕 하자의 5대 원인</h3>
+        <dl class="check-list">
+          <div><dt>균열 (Crack)</dt><dd>열팽창·수축 → 미세 균열 → 동결로 균열 확대</dd></div>
+          <div><dt>들뜸 (Blistering)</dt><dd>방수층 내부 수분 증발 → 방수 성능 급격 저하</dd></div>
+          <div><dt>누수 (Leakage)</dt><dd>균열·파단부로 수분 침투 → 결로·곰팡이 발생</dd></div>
+          <div><dt>박리 (Delamination)</dt><dd>접착력 저하 → 방수층 분리·탈락 위험</dd></div>
+          <div><dt>배수 불량 (Water Pooling)</dt><dd>경사·배수 문제 → 구조체 장기 손상</dd></div>
+        </dl>
+        <!-- 원래 사이트의 01.webp는 안내 캐릭터 그림이라 하자 사진 줄에서는 뺐다 -->
+        <div class="photo-row n-2">
+          <figure><img src="https://www.pentech.kr/images/technology/list_01/02.webp" alt="슬라브 옥상 하자 사진" loading="lazy"><figcaption>슬라브(우레탄공법) 하자</figcaption></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_01/03.webp" alt="아스팔트 슁글 지붕 하자 사진" loading="lazy"><figcaption>아스팔트 슁글 하자</figcaption></figure>
+        </div>
 
-        <section id="faculty">
-            <h2>교수진</h2>
-            <p class="pending">교수진 정보를 준비 중입니다.</p>
-        </section>
+        <p class="tech-note">루프가드는 이 5대 하자 문제를 한 번에 해결하도록 설계된 복합 방수 시스템입니다.</p>
 
-        <section id="notice">
-            <h2>공지사항</h2>
-            <p class="pending">등록된 공지사항이 없습니다.</p>
-        </section>
+        <h3 class="tech-sub">노출식차열복합시트공법이란?</h3>
+        <div class="tech-two">
+          <ul class="dot-list">
+            <li>기존 우레탄·시트 방수의 단점을 보완하기 위해 개발된 특허 복합시트 방수 공법</li>
+            <li>하도 → 보강시트 → 함침 → 중도 → 차열 상도를 결합한 프리미엄 방수 시스템</li>
+            <li>이음부가 견고하고 보행·열화에 강함</li>
+            <li>태양열 반사율이 높아 옥상 열화 방지 및 냉방비 절감 효과</li>
+          </ul>
+          <img src="https://www.pentech.kr/images/technology/list_01/04.webp" alt="노출식 차열 복합시트 공법 단면" loading="lazy">
+        </div>
 
-        <section id="contact">
-            <h2>문의</h2>
-            <p class="pending">연락처와 오시는 길을 준비 중입니다.</p>
-        </section>
-    </main>
+        <h3 class="tech-sub"><small>타 공법 대비 차별성</small>다양한 방수 공법 특징과 장단점 비교</h3>
+        <a class="photo-link" href="https://blog.naver.com/p5727804/223775275724" target="_blank" rel="noopener"><img src="https://www.pentech.kr/images/technology/list_01/05_kor.webp" alt="방수 공법 비교분석 블로그 글 보기 (새 창)" loading="lazy"></a>
+        <div class="tech-table-wrap">
+          <table class="tech-table">
+            <thead><tr><th scope="col">구분</th><th scope="col">일반 도막방수(우레탄)</th><th scope="col" class="ours">루프가드 복합 시트 공법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">균열 대응</th><td>낮음</td><td class="ours">보강시트로 균열 추종성 상승</td></tr>
+              <tr><th scope="row">내구성</th><td>3~5년</td><td class="ours">10년 이상</td></tr>
+              <tr><th scope="row">시공 안정성</th><td>기후, 습도에 민감</td><td class="ours">안정적 공정, 품질 편차 적음</td></tr>
+              <tr><th scope="row">유지보수</th><td>부분 파손 시 재도장 필요</td><td class="ours">중도 또는 상도만 보수</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="text-link" href="https://blog.naver.com/p5727804/223775275724" target="_blank" rel="noopener">블로그에서 자세히 보기 (새 창) →</a>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-        <p>소프트웨어학과 임시 홈페이지 (실습용)</p>
-        <p>최종 수정일: 2026-11-26</p>
-    </footer>
+    <!-- 2. 핵심 기술 -->
+    <section class="tech-part pale-band" id="roof-key">
+      <div class="wrap">
+        <p class="tech-kicker">Key Technology</p>
+        <h2 class="tech-h">루프가드 핵심 기술 요소</h2>
+        <p class="tech-lead">7공정 공법 개요 · 적용 분야: 지붕 슁글(박공), 슬라브, 기와, 칼라 강판, 파라펫</p>
+        <div class="photo-wide"><img src="https://www.pentech.kr/images/technology/list_01/01_kor.webp" alt="루프가드 7공정 공법 개요 그림" loading="lazy"></div>
+
+        <div class="key-cards">
+          <div>
+            <h3><small>Impregnation</small>함침이 무엇인가요?</h3>
+            <ul class="dot-list">
+              <li>보강시트를 구도막 위에 깔고 방수제를 충분히 적셔 시트와 바탕면을 완전 밀착</li>
+              <li>접착력·신장률 극대화</li>
+              <li>들뜸·박리·파단 방지</li>
+            </ul>
+          </div>
+          <div>
+            <h3><small>Composite Reinforcement Sheet</small>보강시트</h3>
+            <ul class="dot-list">
+              <li>보강시트를 구도막 위에 깔고 방수제를 충분히 적셔 시트와 바탕면을 완전 밀착</li>
+              <li>접착력·신장률 극대화</li>
+              <li>들뜸·박리·파단 방지</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="tech-sub"><small>Reflective Top Coat</small>차열 상도</h3>
+        <div class="tech-two">
+          <div>
+            <p class="tech-lead mt-0">차열상도는 건물 외벽, 지붕 등에 도장하여 태양광 중 적외선을 반사하고, 표면 온도 상승을 억제하며 열의 흡수를 차단하는 제품으로 은폐력, 부착성, 내마모성이 우수한 제품입니다.</p>
+            <ul class="dot-list">
+              <li>UV 및 열화 방지</li>
+              <li>옥상 온도 저감</li>
+              <li>여름철 냉방비 절감 효과</li>
+            </ul>
+            <p class="tech-lead">슁글 지붕의 샘플 모형을 만들어 시험한 성능 비교 자료입니다. 오른쪽 모형은 아스팔트슁글로 마감하였고, 왼쪽 모형은 같은 슁글을 시공한 후 그 위에 루프가드 차열상도로 마감하였습니다. 열화상 카메라로 측정한 이미지에서 15℃ 정도 표면 온도 차이를 확인하실 수 있습니다.</p>
+          </div>
+          <figure class="m-0">
+            <img src="https://www.pentech.kr/images/technology/list_01/06.webp" alt="차열상도 유무에 따른 슁글 모형 표면 온도 비교 (열화상)" loading="lazy">
+            <figcaption class="sub-lead">외부온도 31.5℃ 직사광선 노출 (노출시간 1시간)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 시공 과정 -->
+    <section class="tech-part" id="roof-process">
+      <div class="wrap">
+        <p class="tech-kicker">Process</p>
+        <h2 class="tech-h">루프가드 시공 공정</h2>
+        <p class="tech-lead">지붕 종류를 누르면 그 지붕의 시공 공정을 볼 수 있습니다.</p>
+        <div class="case-tabs proc-tabs" role="group" aria-label="지붕 종류 고르기">
+          <button type="button" data-panel="proc-shingle">‘슁글’ 지붕</button>
+          <button type="button" data-panel="proc-slab">‘슬라브’ 지붕</button>
+        </div>
+        <div class="proc-panel" id="proc-shingle">
+          <ol class="proc-steps">
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01.webp" alt="" loading="lazy"><b>1차 공정</b><span>하도 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_02.webp" alt="" loading="lazy"><b>2차 공정</b><span>코너/취약 부위 띠 작업</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_03.webp" alt="" loading="lazy"><b>3~4차 공정</b><span>시트 부착/중도 함침</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_04.webp" alt="" loading="lazy"><b>5차 공정</b><span>중도 1차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_05.webp" alt="" loading="lazy"><b>6차 공정</b><span>중도 2차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_06.webp" alt="" loading="lazy"><b>7차 공정</b><span>상도 차열 코팅</span></li>
+          </ol>
+        </div>
+        <div class="proc-panel" id="proc-slab">
+          <ol class="proc-steps">
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_18.webp" alt="" loading="lazy"><b>1차 공정</b><span>하도 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_19.webp" alt="" loading="lazy"><b>2차 공정</b><span>코너/취약 부위 띠 작업</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_20.webp" alt="" loading="lazy"><b>3~4차 공정</b><span>시트 부착/중도 함침</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_21.webp" alt="" loading="lazy"><b>5차 공정</b><span>중도 1차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_22.webp" alt="" loading="lazy"><b>6차 공정</b><span>중도 2차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_01/step_01_23.webp" alt="" loading="lazy"><b>7차 공정</b><span>상도 차열 코팅</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 적용 사례: 지붕 종류별로 나눔 (수정 요청 2번) -->
+    <section class="tech-part pale-band" id="roof-cases">
+      <div class="wrap">
+        <p class="tech-kicker">적용 사례</p>
+        <h2 class="tech-h">루프가드 시공 사례</h2>
+        <p class="tech-lead">지붕 종류를 누르면 그 종류의 사진만 볼 수 있습니다.</p>
+        <div class="cases" data-cases="roof"></div>
+      </div>
+    </section>
+
+    <!-- 5. 성능 및 시험성적, 특허 -->
+    <section class="tech-part" id="roof-test">
+      <div class="wrap">
+        <p class="tech-kicker">시험·특허</p>
+        <h2 class="tech-h">성능 및 시험성적</h2>
+        <div class="tech-tables">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>루프가드 중도</caption>
+              <thead><tr><th scope="col">시험항목</th><th scope="col">단위</th><th scope="col">품질기준</th><th scope="col">중도</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">인장강도 (Tensile Strength)</th><td>N/mm²</td><td>1.5 이상</td><td class="ours">3.3</td></tr>
+                <tr><th scope="row">파단시 신장률 (Elongation)</th><td>%</td><td>300 이상</td><td class="ours">618</td></tr>
+                <tr><th scope="row">인열강도 (Tear Strength)</th><td>N/mm</td><td>6.9 이상</td><td class="ours">7.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tech-table-wrap">
+            <!-- 원래 사이트 표의 마지막 칸 제목도 "중도"로 되어 있어 그대로 옮겼다 -->
+            <table class="tech-table">
+              <caption>루프가드 차열상도</caption>
+              <thead><tr><th scope="col">시험항목</th><th scope="col">단위</th><th scope="col">품질기준</th><th scope="col">중도</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">인장강도 (Tensile Strength)</th><td>N/mm²</td><td>1.5 이상</td><td class="ours">2.3</td></tr>
+                <tr><th scope="row">파단시 신장률 (Elongation)</th><td>%</td><td>300 이상</td><td class="ours">425</td></tr>
+                <tr><th scope="row">인열강도 (Tear Strength)</th><td>N/mm</td><td>6.9 이상</td><td class="ours">7.2</td></tr>
+                <tr><th scope="row">광택 (60°)</th><td>G.U</td><td>-</td><td class="ours">77</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="tech-sub">루프가드 관련 특허</h3>
+        <ul class="patent-list">
+          <li><img src="https://www.pentech.kr/images/technology/list/cert_01.webp" alt="" loading="lazy"><p>제 10-1134486호 노출식 차열 복합방수공법</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list/cert_02.webp" alt="" loading="lazy"><p>제 10-1606867호 습기유도로 적용 옥상방수공법</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list/cert_03.webp" alt="" loading="lazy"><p>제 10-1753604호 무기질 복합 방수공법</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list/cert_04.webp" alt="" loading="lazy"><p>제 10-2119478호 건물 옥상면 반사차열공법</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list/cert_05.webp" alt="" loading="lazy"><p>제 10-2470658호 탄성 복합방수공법</p></li>
+        </ul>
+        <a class="text-link" href="#cert">특허 및 인증 페이지 바로가기 →</a>
+      </div>
+    </section>
+
+    <!-- 맨 아래 상담 -->
+    <section class="tech-ask">
+      <div class="wrap">
+        <div class="ask-box">
+          <div>
+            <h2>지금 바로 옥상 상태를 진단받아보세요.</h2>
+            <p>전문 상담 전화 1599-7041</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 및 시공 문의하기</a>
+            <a class="btn" href="#faq/download">자료실 보러가기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 월터가드 (외벽보수방수) | (주)펜테크 (#wall) =============== -->
+    <div class="page page-wall" data-page="wall" data-title="월터가드 (외벽보수방수) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-wall">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">월터가드 (외벽보수방수)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo2.svg" alt="">
+        월터가드 (외벽보수방수)
+      </h1>
+    </div>
+
+    <!-- 페이지 안 바로가기 (수정 요청 5번). 글과 사진, 표는 모두 원래 사이트 월터가드 페이지 그대로 -->
+    <nav class="tech-jump" aria-label="이 페이지 바로가기">
+      <ul class="wrap">
+        <li><a href="#wall/about">공법 소개</a></li>
+        <li><a href="#wall/key">핵심 기술</a></li>
+        <li><a href="#wall/process">시공 과정</a></li>
+        <li><a href="#wall/cases">적용 사례</a></li>
+        <li><a href="#wall/test">시험·특허</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 공법 소개 -->
+    <section class="tech-part" id="wall-about">
+      <div class="wrap">
+        <p class="tech-kicker">공법 소개</p>
+        <h2 class="tech-h">외벽 하자는 미관 문제가 아닌, <em>구조 안전의 신호</em>입니다</h2>
+        <p class="tech-lead">외벽 하자는 단순한 도장 손상이 아니라 누수와 구조 내구성 저하로 직결되는 문제입니다. 외벽 재도장 주기가 5년에서 8년으로 늘어나면 외벽 하자를 보수할 기회가 그만큼 줄어들게 되어 균열보수 및 재도장 공법을 잘 선택해야 한다는 뜻입니다.</p>
+
+        <h3 class="tech-sub">외벽 균열 원인</h3>
+        <dl class="check-list">
+          <div><dt>건조</dt><dd>콘크리트 건조 수축</dd></div>
+          <div><dt>온도변화</dt><dd>온도 변화에 따른 팽창·수축</dd></div>
+          <div><dt>변형</dt><dd>구조체 미세 변형</dd></div>
+          <div><dt>접합부</dt><dd>창호·슬라브 접합부 응력 집중</dd></div>
+        </dl>
+        <!-- 원래 사이트의 01.webp는 안내 캐릭터 그림이라 하자 사진 줄에서는 뺐다 -->
+        <div class="photo-row n-2">
+          <figure><img src="https://www.pentech.kr/images/technology/list_02/02.webp" alt="층간 조인트 균열 사진" loading="lazy"><figcaption>층간조인트 균열</figcaption></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_02/03.webp" alt="ALC 블럭 외벽 사진" loading="lazy"><figcaption>ALC블럭</figcaption></figure>
+        </div>
+
+        <h3 class="tech-sub">반복적으로 발생하는 외벽 하자 사례</h3>
+        <dl class="check-list">
+          <div><dt>단차 발생</dt><dd>외벽 마감층 박리</dd></div>
+          <div><dt>백화 (Efflorescence)</dt><dd>수분 이동(누수)의 명확한 증거</dd></div>
+          <div><dt>침수 흔적</dt><dd>외벽 → 실내 누수로 연결</dd></div>
+          <div><dt>미세 균열</dt><dd>육안으로 보이지 않지만 누수의 시작점</dd></div>
+        </dl>
+
+        <h3 class="tech-sub">외벽 누수와 구조적 문제의 상관관계</h3>
+        <div class="tech-two">
+          <ul class="dot-list">
+            <li>외벽 균열 → 빗물 침투</li>
+            <li>단열재 습윤 → 결로·곰팡이</li>
+            <li>철근 부식 → 구조 내구성 저하</li>
+          </ul>
+          <figure class="m-0">
+            <img src="https://www.pentech.kr/images/technology/list_02/04.webp" alt="외벽 창문 코킹 균열 사진" loading="lazy">
+            <figcaption class="sub-lead">외벽_창문 코킹 균열</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 기술 -->
+    <section class="tech-part pale-band" id="wall-key">
+      <div class="wrap">
+        <p class="tech-kicker">Key Technology</p>
+        <h2 class="tech-h">월터가드 핵심 기술 요소</h2>
+        <div class="key-cards">
+          <div>
+            <h3>고탄성 방수 페인트의 성능</h3>
+            <ul class="dot-list">
+              <li>일반 수성·실리콘 발수 페인트와 차별화된 고탄성 구조</li>
+              <li>미세 균열 위에서도 연속적인 방수막 형성</li>
+              <li>자외선(UV), 비, 오염에 강한 외벽 전용 설계</li>
+            </ul>
+          </div>
+          <div>
+            <h3>층간 조인트·베란다 난간 균열 해결 방식</h3>
+            <ul class="dot-list">
+              <li>PC 구조, 드라이비트 외벽의 고질적 균열 대응</li>
+              <li>베란다 난간 하단 미세 틈에서 시작되는 누수 차단</li>
+              <li>단순 퍼티로 해결 불가능한 이음부 균열 문제 해결</li>
+              <li>지붕 방수에서 검증된 복합시트공법 적용</li>
+              <li>루프가드 공법의 확장성과 효과성 입증</li>
+            </ul>
+          </div>
+          <div>
+            <h3>고내후성 미세균열 차단 코팅</h3>
+            <ul class="dot-list">
+              <li>보이지 않는 미세균열 위에 100% 수성 아크릴 수지 코팅</li>
+              <li>자체가교(Self-crosslinking) 구조 형성</li>
+              <li>인장강도·표면강도 향상</li>
+              <li>내구성·내오염성·내알카리성·내후성 우수</li>
+              <li>재도장 주기 대폭 연장 (기존 5년 → 8~10년)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>AI 균열진단 시스템과의 결합</h3>
+            <ul class="dot-list">
+              <li>드론 촬영 + AI 균열 분석</li>
+              <li>균열 위치·길이·심각도 자동 분석</li>
+              <li>보수 범위 과잉·누락 방지</li>
+              <li>시공 전·후 비교 감리 리포트 제공</li>
+            </ul>
+            <a class="text-link" href="#inspect">검사 시스템(에어레카) 보기 →</a>
+          </div>
+        </div>
+        <div class="photo-row n-2">
+          <figure><img src="https://www.pentech.kr/images/technology/list_02/05.webp" alt="월터가드 핵심 기술 사진" loading="lazy"></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_02/06.webp" alt="월터가드 핵심 기술 사진" loading="lazy"></figure>
+        </div>
+
+        <h3 class="tech-sub"><small>Wallter Guard</small>공법 개요</h3>
+        <div class="tech-two items-start">
+          <div class="proc-order">
+            <strong>건축물 상태에 따라 퍼티, 중도 및 시트 부착 공정 조절 가능</strong>
+            <ol>
+              <li>백업제 충전 및 외부용 퍼티</li>
+              <li>하도 (월터가드)</li>
+              <li>Roof Guard 중도 1차</li>
+              <li>WALLTER Guard 시트 부착 및 함침</li>
+              <li>Roof Guard 중도 2차 (선택)</li>
+              <li>WALLTER Guard 상도</li>
+            </ol>
+          </div>
+          <div class="proc-order">
+            <strong>적용분야: 외벽</strong>
+            <p class="tech-lead mt-8">ALC, 적벽돌, 노출 콘크리트, 타일, 드라이비트</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 시공 과정: 묶음 버튼으로 나눠 보기 -->
+    <section class="tech-part" id="wall-process">
+      <div class="wrap">
+        <p class="tech-kicker">Process</p>
+        <h2 class="tech-h">월터가드 시공 과정</h2>
+        <p class="tech-lead">건물 종류를 누르면 그 건물의 시공 공정과 완료 사진을 볼 수 있습니다.</p>
+        <div class="case-tabs proc-tabs" role="group" aria-label="시공 과정 고르기">
+          <button type="button" data-panel="proc-imp">함침 과정</button>
+          <button type="button" data-panel="proc-apt">아파트 외벽</button>
+          <button type="button" data-panel="proc-church">교회 외벽</button>
+          <button type="button" data-panel="proc-alc">ALC 외벽</button>
+        </div>
+
+        <div class="proc-panel" id="proc-imp">
+          <h3>월터가드 – 함침 과정</h3>
+          <ol class="proc-steps n-4">
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_01.webp" alt="" loading="lazy"><b>1차 공정</b><span>하도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_02.webp" alt="" loading="lazy"><b>2차 공정</b><span>중도 1차</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_03.webp" alt="" loading="lazy"><b>3차 공정</b><span>시트 부착</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_04.webp" alt="" loading="lazy"><b>4차 공정</b><span>함침 / 중도 2차</span></li>
+          </ol>
+          <h3>월터가드 – 외벽, 층간 조인트 함침</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_06.webp" alt="외벽 층간 조인트 함침 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_07.webp" alt="외벽 층간 조인트 함침 사진" loading="lazy">
+          </div>
+        </div>
+
+        <div class="proc-panel" id="proc-apt">
+          <h3>월터가드 – 아파트 외벽 시공 공정</h3>
+          <ol class="proc-steps">
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_08.webp" alt="" loading="lazy"><b>1차 공정</b><span>백업제 충전 및 외부용 퍼티</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_09.webp" alt="" loading="lazy"><b>2차 공정</b><span>하도 (월터가드)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_10.webp" alt="" loading="lazy"><b>3차 공정</b><span>중도 1차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_11.webp" alt="" loading="lazy"><b>4차 공정</b><span>시트 부착 및 함침</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_12.webp" alt="" loading="lazy"><b>5차 공정</b><span>중도 2차 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_13.webp" alt="" loading="lazy"><b>6차 공정</b><span>상도</span></li>
+          </ol>
+          <h3>월터가드 – 아파트 외벽 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_14.webp" alt="아파트 외벽 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_15.webp" alt="아파트 외벽 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+
+        <div class="proc-panel" id="proc-church">
+          <h3>월터가드 – 교회 외벽 시공 공정</h3>
+          <ol class="proc-steps n-4">
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_16.webp" alt="" loading="lazy"><b>1차 공정</b><span>백업제 충전 및 외부용 퍼티</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_17.webp" alt="" loading="lazy"><b>2차 공정</b><span>하도 (월터가드)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_18.webp" alt="" loading="lazy"><b>3~4차 공정</b><span>중도 도포 → 시트 부착 및 함침</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_19.webp" alt="" loading="lazy"><b>5차 공정</b><span>상도</span></li>
+          </ol>
+          <h3>월터가드 – 교회 외벽 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_20.webp" alt="교회 외벽 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_21.webp" alt="교회 외벽 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+
+        <div class="proc-panel" id="proc-alc">
+          <!-- 원래 사이트의 순서와 글 그대로 옮겼다 ("2차 공정"이 두 번 나온다) -->
+          <h3>월터가드 – ALC 외벽 시공 공정</h3>
+          <ol class="proc-steps n-4">
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_22.webp" alt="" loading="lazy"><b>1차 공정</b><span>하도, 시트부착/함침</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_23.webp" alt="" loading="lazy"><b>2차 공정</b><span>중도 1-2차</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_24.webp" alt="" loading="lazy"><b>2차 공정</b><span>하도 (월터가드)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_02/step_25.webp" alt="" loading="lazy"><b>3차 공정</b><span>상도</span></li>
+          </ol>
+          <h3>월터가드 – ALC 외벽 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_26.webp" alt="ALC 외벽 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_02/step_27.webp" alt="ALC 외벽 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 적용 사례: 3장씩 넘기기 (수정 요청 3번. 아파트 이름 검색은 2026-12-14 요청으로 뺐다) -->
+    <section class="tech-part pale-band" id="wall-cases">
+      <div class="wrap">
+        <p class="tech-kicker">적용 사례</p>
+        <h2 class="tech-h">월터가드 시공 사례</h2>
+        <p class="tech-lead">화살표를 누르면 다음 사진 3장을 볼 수 있습니다.</p>
+        <div class="cases" data-cases="wall" data-slide></div>
+      </div>
+    </section>
+
+    <!-- 5. 시험성적서, 특허 -->
+    <section class="tech-part" id="wall-test">
+      <div class="wrap">
+        <p class="tech-kicker">시험·특허</p>
+        <h2 class="tech-h">시험성적서</h2>
+        <div class="tech-table-wrap">
+          <table class="tech-table">
+            <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">결과</th><th scope="col">판정</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">은폐율</th><td>96 이상</td><td>98</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">적신도막의 은폐율</th><td>94 이상</td><td>97.5</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">고화건조 (분)</th><td>60 이하</td><td>35</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">45° 0° 확산반사율</th><td>87 이상</td><td>93</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">내세척성 (회)</th><td>1000 이상</td><td>이상없음</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">촉진 내후성</th><td>500시간 이상없을 것</td><td>이상없음</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">내알칼리성</th><td>이상없을 것</td><td>이상없음</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">내오염성</th><td>이상없을 것</td><td>이상없음</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">발수성</th><td>R8</td><td>R8</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">광택 (60°)</th><td>30 이상</td><td>34</td><td class="ours">합격</td></tr>
+              <tr><th scope="row">광택 (85°)</th><td>70 이상</td><td>75</td><td class="ours">합격</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="tech-sub">월터가드 관련 특허</h3>
+        <ul class="patent-list n3">
+          <li><img src="https://www.pentech.kr/images/technology/list_02/cert_01.webp" alt="" loading="lazy"><p>제 10-1857764호 건축물 외벽 시트보수공법 및 고정장치</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list_02/cert_02.webp" alt="" loading="lazy"><p>제 10-2470660호 건물 외벽 보수 보강 및 방수공법</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list_02/cert_03.webp" alt="" loading="lazy"><p>제 10-2596351호 융복합형 차열방수페인트</p></li>
+        </ul>
+        <a class="text-link" href="#cert">특허 및 인증 페이지 바로가기 →</a>
+      </div>
+    </section>
+
+    <!-- 맨 아래 상담 -->
+    <section class="tech-ask">
+      <div class="wrap">
+        <div class="ask-box">
+          <div>
+            <h2>지금 바로 외벽 상태를 진단받아보세요.</h2>
+            <p>전문 상담 전화 1599-7041</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 및 시공 문의하기</a>
+            <a class="btn" href="#faq/download">자료실 보러가기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 펜터가드 (지하주차장 포장) | (주)펜테크 (#penter) =============== -->
+    <div class="page page-penter" data-page="penter" data-title="펜터가드 (지하주차장 포장) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-penter">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">펜터가드 (지하주차장 포장)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo3.svg" alt="">
+        펜터가드 (지하주차장 포장)
+      </h1>
+    </div>
+
+    <!-- 글과 사진, 표는 모두 원래 사이트 펜터가드 페이지 그대로 (2026-12-14 옮김) -->
+    <nav class="tech-jump" aria-label="이 페이지 바로가기">
+      <ul class="wrap">
+        <li><a href="#penter/about">공법 소개</a></li>
+        <li><a href="#penter/key">핵심 기술</a></li>
+        <li><a href="#penter/process">시공 과정</a></li>
+        <li><a href="#penter/cases">적용 사례</a></li>
+        <li><a href="#penter/test">특허·성능</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 공법 소개 -->
+    <section class="tech-part" id="penter-about">
+      <div class="wrap">
+        <p class="tech-kicker">공법 소개</p>
+        <h2 class="tech-h">지하주차장은 건물 중 <em>가장 가혹한 사용 환경</em>입니다</h2>
+        <p class="tech-lead">지하주차장 바닥은 차량 하중, 타이어 마찰, 오염물, 습기 등으로 인해 지속적인 손상과 안전 문제가 발생합니다.</p>
+
+        <h3 class="tech-sub">하자 원인</h3>
+        <!-- "온도변화" 칸의 설명은 원래 사이트 글 그대로 옮겼다 -->
+        <dl class="check-list">
+          <div><dt>분진 발생</dt><dd>콘크리트 표면 마모, 미세 분진 지속 발생, 차량·설비 오염</dd></div>
+          <div><dt>온도변화</dt><dd>급가속·급제동 구간에 검은 타이어 자국 잔존</dd></div>
+          <div><dt>미끄럼 위험</dt><dd>습기·오일·우천 시 미끄럼 사고 발생</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 기술 -->
+    <section class="tech-part pale-band" id="penter-key">
+      <div class="wrap">
+        <p class="tech-kicker">Key Technology</p>
+        <h2 class="tech-h">펜터가드 핵심 기술 요소</h2>
+        <p class="tech-lead">적용 분야: 지하주차장(실내), 실험실/공장 바닥</p>
+
+        <div class="proc-order mt-28">
+          <strong>공정</strong>
+          <ol>
+            <li>바탕면 균열 보수 (백업제 충진 및 브이커팅)</li>
+            <li>펜터가드 하도</li>
+            <li>펜터가드 중/상도</li>
+          </ol>
+        </div>
+        <div class="photo-row">
+          <figure><img src="https://www.pentech.kr/images/technology/list_03/01.webp" alt="펜터가드 시공 사진" loading="lazy"></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_03/02.webp" alt="펜터가드 시공 사진" loading="lazy"></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_03/03.webp" alt="펜터가드 시공 사진" loading="lazy"></figure>
+        </div>
+
+        <div class="key-cards">
+          <div>
+            <h3>고강도 바닥 포장 시스템</h3>
+            <ul class="dot-list">
+              <li>반복적인 차량 하중을 견디는 고강도 수지 시스템</li>
+              <li>콘크리트 보호 및 표면 마모 최소화</li>
+              <li>장기간 사용에도 균일한 바닥 상태 유지</li>
+            </ul>
+          </div>
+          <div>
+            <h3>미끄럼 방지 성능</h3>
+            <ul class="dot-list">
+              <li>타이어 회전·조향 시 마찰 저항 강화</li>
+              <li>일반 에폭시 바닥 대비 소음 감소 효과</li>
+              <li>표면 손상 없이 안정적인 미끄럼 방지 구현</li>
+            </ul>
+          </div>
+          <div>
+            <h3>냄새가 거의 없는 친환경 공법</h3>
+            <ul class="dot-list">
+              <li>유기화합물(VOC) 발생이 거의 없는 친환경 조성</li>
+              <li>시공 중·후 냄새 민원 최소화</li>
+              <li>지하 공간 시공에 적합한 안전한 바닥재</li>
+            </ul>
+          </div>
+          <div>
+            <h3>겨울에도 시공 가능한 속건성</h3>
+            <ul class="dot-list">
+              <li>혹한기를 제외하면 겨울철 시공 가능</li>
+              <li>시공 후 약 1일 내 차량 통행 가능</li>
+              <li>공사 기간 단축으로 입주민 불편 최소화</li>
+            </ul>
+          </div>
+        </div>
+        <a class="photo-link" href="https://blog.naver.com/p5727804/223750014143" target="_blank" rel="noopener"><img src="https://www.pentech.kr/images/technology/list_03/04.webp" alt="펜터가드 블로그 글 보기 (새 창)" loading="lazy"></a>
+        <a class="text-link" href="https://blog.naver.com/p5727804/223750014143" target="_blank" rel="noopener">블로그에서 자세히 보기 (새 창) →</a>
+      </div>
+    </section>
+
+    <!-- 3. 시공 과정 -->
+    <section class="tech-part" id="penter-process">
+      <div class="wrap">
+        <p class="tech-kicker">Process</p>
+        <h2 class="tech-h">펜터가드 – 지하주차장 시공 공정</h2>
+        <ol class="proc-steps">
+          <li><img src="https://www.pentech.kr/images/technology/list_03/step_01.webp" alt="" loading="lazy"><b>1차 공정</b><span>바탕면 균열 보수 (백업제 충진 및 브이커팅)</span></li>
+          <li><img src="https://www.pentech.kr/images/technology/list_03/step_02.webp" alt="" loading="lazy"><b>2차 공정</b><span>펜터가드 하도</span></li>
+          <li><img src="https://www.pentech.kr/images/technology/list_03/step_03.webp" alt="" loading="lazy"><b>3차 공정</b><span>펜터가드 중/상도</span></li>
+        </ol>
+        <h3 class="tech-sub">펜터가드 – 지하주차장 시공 완료</h3>
+        <div class="proc-done">
+          <img src="https://www.pentech.kr/images/technology/list_03/step_04.webp" alt="지하주차장 시공 완료 사진" loading="lazy">
+          <img src="https://www.pentech.kr/images/technology/list_03/step_05.webp" alt="지하주차장 시공 완료 사진" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 적용 사례 -->
+    <section class="tech-part pale-band" id="penter-cases">
+      <div class="wrap">
+        <p class="tech-kicker">적용 사례</p>
+        <h2 class="tech-h">펜터가드 시공 사례</h2>
+        <ul class="case-list">
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_03/example_01.webp" alt="" loading="lazy"><figcaption>아파트 지하주차장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_03/example_02.webp" alt="" loading="lazy"><figcaption>아파트 지하주차장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_03/example_03.webp" alt="" loading="lazy"><figcaption>쇼핑몰 주차장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_03/example_04.webp" alt="" loading="lazy"><figcaption>물류센터 주차구역</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_03/example_05.webp" alt="" loading="lazy"><figcaption>서산 서정 운산마을 아파트</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 특허, 주요 성능 지표 -->
+    <section class="tech-part" id="penter-test">
+      <div class="wrap">
+        <p class="tech-kicker">특허·성능</p>
+        <h2 class="tech-h">주요 성능 지표</h2>
+        <dl class="check-list">
+          <div><dt>마찰계수</dt><dd>보행·차량 안전 기준 충족</dd></div>
+          <div><dt>내마모 테스트</dt><dd>반복 하중 마모 시험 통과</dd></div>
+          <div><dt>중량 차량 내하력</dt><dd>SUV·상용차 통행 대응</dd></div>
+        </dl>
+
+        <h3 class="tech-sub">펜터가드 관련 특허</h3>
+        <ul class="patent-list n3">
+          <li><img src="https://www.pentech.kr/images/technology/list_03/cert_02.webp" alt="" loading="lazy"><p>제 10-2864606호 친환경 폴리우레탄계 포장도료</p></li>
+        </ul>
+        <a class="text-link" href="#cert">특허 및 인증 페이지 바로가기 →</a>
+      </div>
+    </section>
+
+    <!-- 맨 아래 상담 -->
+    <section class="tech-ask">
+      <div class="wrap">
+        <div class="ask-box">
+          <div>
+            <h2>주차장 바닥, 지금이 개선할 시점입니다.</h2>
+            <p>전문 상담 전화 1599-7041</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 및 시공 문의하기</a>
+            <a class="btn" href="#faq/download">자료실 보러가기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 로드가드 (미끄럼방지 포장) | (주)펜테크 (#road) =============== -->
+    <div class="page page-road" data-page="road" data-title="로드가드 (미끄럼방지 포장) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-road">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">로드가드 (미끄럼방지 포장)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo4.svg" alt="">
+        로드가드 (미끄럼방지 포장)
+      </h1>
+    </div>
+
+    <!-- 글과 사진, 표는 모두 원래 사이트 로드가드 페이지 그대로 (2026-12-14 옮김) -->
+    <nav class="tech-jump" aria-label="이 페이지 바로가기">
+      <ul class="wrap">
+        <li><a href="#road/about">공법 소개</a></li>
+        <li><a href="#road/key">핵심 기술</a></li>
+        <li><a href="#road/process">시공 과정</a></li>
+        <li><a href="#road/cases">적용 사례</a></li>
+        <li><a href="#road/test">특허·성능</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 공법 소개 -->
+    <section class="tech-part" id="road-about">
+      <div class="wrap">
+        <p class="tech-kicker">공법 소개</p>
+        <h2 class="tech-h">도로에서 미끄럼 사고는 <em>표면 마찰력 부족</em>에서 시작됩니다</h2>
+        <p class="tech-lead">도로, 교차로, 어린이보호구역에서 빈번하게 발생하는 미끄럼사고! 학교인근 도로는 정말 안전에 유의해야 합니다. 보행자와 차량 모두에게 미끄럼은 최대의 위협요소입니다.</p>
+
+        <h3 class="tech-sub">사고 구조 원인</h3>
+        <dl class="check-list">
+          <div><dt>낙상 사고</dt><dd>비·눈·결빙 시 마찰력 급감</dd></div>
+          <div><dt>마찰 부족</dt><dd>기존 아스팔트·콘크리트 노면의 구조적 한계, 도로 표면 마찰 부족</dd></div>
+          <div><dt>빗길 사고</dt><dd>우천 시 수막 현상 발생, 터널 진·출입부, 교차로 미끄럼 증가</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 기술 -->
+    <section class="tech-part pale-band" id="road-key">
+      <div class="wrap">
+        <p class="tech-kicker">Key Technology</p>
+        <h2 class="tech-h">로드가드 핵심 기술 요소</h2>
+        <div class="key-cards">
+          <div>
+            <h3>고마찰 표면 설계</h3>
+            <ul class="dot-list">
+              <li>미세골재 입도(粒度)를 정밀 설계하여 보행자·차량 모두에 최적의 마찰력 확보</li>
+              <li>젖은 노면에서도 안정적인 마찰계수 유지</li>
+            </ul>
+          </div>
+          <div>
+            <h3>보행자 구간 최적화</h3>
+            <ul class="dot-list">
+              <li>학교 주변 보도·횡단보도·경사로 적용 가능</li>
+              <li>발에 걸리지 않는 표면 질감 설계</li>
+              <li>보행 안전을 최우선으로 고려한 구조</li>
+            </ul>
+          </div>
+          <div>
+            <h3>미세골재·레진 복합 코팅 시스템</h3>
+            <ul class="dot-list">
+              <li>고강도 MMA 레진 + 내마모 골재 복합 구조</li>
+              <li>골재 탈락 최소화</li>
+              <li>장기간 균일한 마찰 성능 유지</li>
+            </ul>
+          </div>
+          <div>
+            <h3>내구성 및 내약품성</h3>
+            <ul class="dot-list">
+              <li>제설제·오염물·유분에 대한 우수한 저항성</li>
+              <li>반복 통행에도 마찰 성능 유지</li>
+              <li>유지관리 비용 절감 효과</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photo-row n-2">
+          <figure><img src="https://www.pentech.kr/images/technology/list_04/01.webp" alt="로드가드 시공 사진" loading="lazy"></figure>
+          <figure><img src="https://www.pentech.kr/images/technology/list_04/02.webp" alt="로드가드 시공 사진" loading="lazy"></figure>
+        </div>
+        <a class="text-link" href="https://blog.naver.com/p5727804/223063394640" target="_blank" rel="noopener">블로그에서 자세히 보기 (새 창) →</a>
+
+        <h3 class="tech-sub"><small>Road Guard</small>공법 개요</h3>
+        <div class="tech-two items-start">
+          <div class="proc-order">
+            <strong>공정</strong>
+            <ol>
+              <li>하도 (콘크리트에 적용 시)</li>
+              <li>MMA 도포</li>
+            </ol>
+          </div>
+          <div class="proc-order">
+            <strong>적용분야</strong>
+            <p class="tech-lead mt-8">아스팔트, 콘크리트 길</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 시공 과정: 바닥 종류 버튼 -->
+    <section class="tech-part" id="road-process">
+      <div class="wrap">
+        <p class="tech-kicker">Process</p>
+        <h2 class="tech-h">로드가드 시공 과정</h2>
+        <p class="tech-lead">바닥 종류를 누르면 그 바닥의 시공 공정과 완료 사진을 볼 수 있습니다.</p>
+        <div class="case-tabs proc-tabs" role="group" aria-label="바닥 종류 고르기">
+          <button type="button" data-panel="proc-asphalt">아스팔트면</button>
+          <button type="button" data-panel="proc-concrete">콘크리트면</button>
+        </div>
+        <div class="proc-panel" id="proc-asphalt">
+          <h3>로드가드 – 아스팔트면 시공 공정</h3>
+          <ol class="proc-steps">
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_01.webp" alt="" loading="lazy"><b>단일 공정</b><span>MMA 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_02.webp" alt="" loading="lazy"><b>단일 공정</b><span>MMA 도포</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_03.webp" alt="" loading="lazy"><b>단일 공정</b><span>MMA 도포</span></li>
+          </ol>
+          <h3>로드가드 – 아스팔트면 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_04/step_04.webp" alt="아스팔트면 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_04/step_05.webp" alt="아스팔트면 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+        <div class="proc-panel" id="proc-concrete">
+          <h3>로드가드 – 콘크리트면 시공 공정</h3>
+          <ol class="proc-steps">
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_06.webp" alt="" loading="lazy"><b>STEP 1</b><span>작업 전 바탕정리</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_07.webp" alt="" loading="lazy"><b>1차 공정</b><span>하도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_04/step_08.webp" alt="" loading="lazy"><b>2차 공정</b><span>MMA 도포</span></li>
+          </ol>
+          <h3>로드가드 – 콘크리트면 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_04/step_09.webp" alt="콘크리트면 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_04/step_10.webp" alt="콘크리트면 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 적용 사례 -->
+    <section class="tech-part pale-band" id="road-cases">
+      <div class="wrap">
+        <p class="tech-kicker">적용 사례</p>
+        <h2 class="tech-h">로드가드 시공 사례</h2>
+        <ul class="case-list">
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_04/example_01.webp" alt="" loading="lazy"><figcaption>횡단보도 &amp; 어린이 보호구역</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_04/example_02.webp" alt="" loading="lazy"><figcaption>경사 보행로</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_04/example_03.webp" alt="" loading="lazy"><figcaption>학교 주변 보도</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_04/example_04.webp" alt="" loading="lazy"><figcaption>학교 운동장 스텐드</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_04/example_05.webp" alt="" loading="lazy"><figcaption>공원 산책로</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 특허, 주요 성능 지표 -->
+    <section class="tech-part" id="road-test">
+      <div class="wrap">
+        <p class="tech-kicker">특허·성능</p>
+        <h2 class="tech-h">주요 성능 지표</h2>
+        <dl class="check-list">
+          <div><dt>마찰계수</dt><dd>우천·건조 상태 모두 안전 기준 충족</dd></div>
+          <div><dt>내구성</dt><dd>반복 통행·마모 시험 통과</dd></div>
+          <div><dt>색 유지력</dt><dd>자외선·오염 노출 후 색상 안정성 유지</dd></div>
+        </dl>
+
+        <h3 class="tech-sub">로드가드 관련 특허</h3>
+        <ul class="patent-list n3">
+          <li><img src="https://www.pentech.kr/images/technology/list_03/cert_01.webp" alt="" loading="lazy"><p>제 10-1924227호 바닥재 시공방법 및 바닥재</p></li>
+          <li><img src="https://www.pentech.kr/images/technology/list_04/cert_01.webp" alt="" loading="lazy"><p>제 10-2485610호 내마모성 및 차열성 미끄럼방지 포장재</p></li>
+        </ul>
+        <a class="text-link" href="#cert">특허 및 인증 페이지 바로가기 →</a>
+      </div>
+    </section>
+
+    <!-- 맨 아래 상담 -->
+    <section class="tech-ask">
+      <div class="wrap">
+        <div class="ask-box">
+          <div>
+            <h2>미끄럼 사고는 예방할 수 있습니다.</h2>
+            <p>전문 상담 전화 1599-7041</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 및 시공 문의하기</a>
+            <a class="btn" href="#faq/download">자료실 보러가기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 폴리우레아 (친환경 방수재) | (주)펜테크 (#polyurea) =============== -->
+    <div class="page page-polyurea" data-page="polyurea" data-title="폴리우레아 (친환경 방수재) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-polyurea">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">폴리우레아 (친환경 방수재)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo.svg" alt="">
+        폴리우레아 (친환경 방수재)
+      </h1>
+    </div>
+
+    <!-- 글과 사진, 표는 모두 원래 사이트 폴리우레아 페이지 그대로 (2026-12-14 옮김) -->
+    <nav class="tech-jump" aria-label="이 페이지 바로가기">
+      <ul class="wrap">
+        <li><a href="#polyurea/about">공법 소개</a></li>
+        <li><a href="#polyurea/key">핵심 기술</a></li>
+        <li><a href="#polyurea/process">시공 과정</a></li>
+        <li><a href="#polyurea/cases">적용 사례</a></li>
+        <li><a href="#polyurea/test">시험·특허</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 공법 소개 -->
+    <section class="tech-part" id="polyurea-about">
+      <div class="wrap">
+        <p class="tech-kicker">공법 소개</p>
+        <h2 class="tech-h">왜 기존 도막방수는 <em>한계에 부딪힐까요?</em></h2>
+        <p class="tech-lead">기존 방수 공법은 시공 환경과 시간 제약으로 인해 다양한 현장에서 근본적인 한계를 드러내고 있습니다.</p>
+
+        <h3 class="tech-sub">도막방수의 한계</h3>
+        <dl class="check-list">
+          <div><dt>구조적 한계</dt><dd>에폭시·우레탄 방수의 구조적 한계</dd></div>
+          <div><dt>공간 문제</dt><dd>급속 보수 및 긴급 보수 현장에 부적합 함</dd></div>
+          <div><dt>환경 문제</dt><dd>고습·저온 환경 시공의 어려움</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 기술 -->
+    <section class="tech-part pale-band" id="polyurea-key">
+      <div class="wrap">
+        <p class="tech-kicker">Key Technology</p>
+        <h2 class="tech-h">폴리우레아 핵심 기술 요소</h2>
+        <div class="key-cards">
+          <div>
+            <h3>초속경화 (20~30초 경화)</h3>
+            <ul class="dot-list">
+              <li>분사 후 수십 초 내 즉시 경화</li>
+              <li>보행·차량 통행 빠른 재개</li>
+              <li>공정 간 대기 시간 최소화</li>
+            </ul>
+          </div>
+          <div>
+            <h3>무이음 (Seamless) 구조</h3>
+            <ul class="dot-list">
+              <li>스프레이 방식으로 이음새 없는 도막 형성</li>
+              <li>누수 취약부 원천 차단</li>
+              <li>복잡한 형상·곡면에도 균일 적용</li>
+            </ul>
+          </div>
+          <div>
+            <h3>뛰어난 화학적 내구성</h3>
+            <ul class="dot-list">
+              <li>산·알칼리·유류·오염물에 강한 내화학성</li>
+              <li>산업시설·하수시설 등 가혹한 환경 적용 가능</li>
+            </ul>
+          </div>
+          <div>
+            <h3>다목적 적용성</h3>
+            <ul class="dot-list">
+              <li>차량 하중이 반복되는 바닥</li>
+              <li>교량·슬라브·기계실</li>
+              <li>방수와 보호 코팅을 동시에 구현</li>
+            </ul>
+          </div>
+          <div>
+            <h3>친환경 수용제 타입</h3>
+            <ul class="dot-list">
+              <li>수조·저수조·수영장 적용 가능</li>
+              <li>무독성·친환경 인증 제품</li>
+              <li>인체 및 환경 부담 최소화</li>
+            </ul>
+          </div>
+        </div>
+        <div class="photo-row n-2">
+          <figure>
+            <a href="https://blog.naver.com/p5727804/223879923578" target="_blank" rel="noopener"><img class="ratio-auto" src="https://www.pentech.kr/images/technology/list_05/01.webp" alt="폴리우레아 시공현장 인터뷰 블로그 보기 (새 창)" loading="lazy"></a>
+            <figcaption><a class="text-link mt-0" href="https://blog.naver.com/p5727804/223879923578" target="_blank" rel="noopener">폴리우레아 시공현장 인터뷰 블로그 →</a></figcaption>
+          </figure>
+          <figure>
+            <a href="https://blog.naver.com/p5727804/224018812384" target="_blank" rel="noopener"><img class="ratio-auto" src="https://www.pentech.kr/images/technology/list_05/02.webp" alt="폴리우레아 시공 블로그 보기 (새 창)" loading="lazy"></a>
+            <figcaption><a class="text-link mt-0" href="https://blog.naver.com/p5727804/224018812384" target="_blank" rel="noopener">폴리우레아 시공 블로그 →</a></figcaption>
+          </figure>
+        </div>
+
+        <h3 class="tech-sub">폴리우레아 공법 개요</h3>
+        <div class="tech-two items-start">
+          <div class="proc-order">
+            <strong>공정</strong>
+            <ol>
+              <li>바탕면 균열 보수 (백업제 충진 및 브이커팅)</li>
+              <li>폴리우레아 하도</li>
+              <li>바탕 조정</li>
+              <li>폴리우레아 중도</li>
+              <li>폴리우레아 상도 (차열)</li>
+            </ol>
+          </div>
+          <div class="proc-order">
+            <strong>적용 분야</strong>
+            <p class="tech-lead mt-8">지붕, 지하주차장(실내), 바닥(실외), 실험실/공장 바닥</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 시공 과정: 현장 버튼. 원래 사이트에는 "지붕 시공 공정"이 두 현장 있어서 지붕 1, 지붕 2로 나눴다 -->
+    <section class="tech-part" id="polyurea-process">
+      <div class="wrap">
+        <p class="tech-kicker">Process</p>
+        <h2 class="tech-h">폴리우레아 시공 과정</h2>
+        <p class="tech-lead">현장을 누르면 그 현장의 시공 공정과 완료 사진을 볼 수 있습니다.</p>
+        <div class="case-tabs proc-tabs" role="group" aria-label="현장 고르기">
+          <button type="button" data-panel="proc-roof1">지붕 1</button>
+          <button type="button" data-panel="proc-roof2">지붕 2</button>
+          <button type="button" data-panel="proc-floor">기타 바닥 및 계단</button>
+        </div>
+
+        <div class="proc-panel" id="proc-roof1">
+          <h3>폴리우레아 – 지붕 시공 공정</h3>
+          <ol class="proc-steps n-5">
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_01.webp" alt="" loading="lazy"><b>1차 공정</b><span>바탕면 균열 보수 (백업제 충진 및 브이커팅)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_02.webp" alt="" loading="lazy"><b>2차 공정</b><span>폴리우레아 하도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_03.webp" alt="" loading="lazy"><b>3차 공정</b><span>바탕 조정</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_04.webp" alt="" loading="lazy"><b>4차 공정</b><span>폴리우레아 중도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_05.webp" alt="" loading="lazy"><b>5차 공정</b><span>폴리우레아 상도 (차열)</span></li>
+          </ol>
+          <h3>폴리우레아 – 지붕 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_06.webp" alt="지붕 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_07.webp" alt="지붕 시공 완료 사진" loading="lazy">
+          </div>
+          <h3>폴리우레아 – 지붕 시공 완료 → 두께 검측</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_08.webp" alt="시공 후 도막 두께를 재는 사진" loading="lazy">
+          </div>
+        </div>
+
+        <div class="proc-panel" id="proc-roof2">
+          <h3>폴리우레아 – 지붕 시공 공정</h3>
+          <ol class="proc-steps n-5">
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_09.webp" alt="" loading="lazy"><b>1차 공정</b><span>바탕면 균열 보수 (백업제 충진 및 브이커팅)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_10.webp" alt="" loading="lazy"><b>2차 공정</b><span>폴리우레아 하도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_11.webp" alt="" loading="lazy"><b>3차 공정</b><span>바탕 조정</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_12.webp" alt="" loading="lazy"><b>4차 공정</b><span>폴리우레아 중도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_13.webp" alt="" loading="lazy"><b>5차 공정</b><span>폴리우레아 상도 (차열)</span></li>
+          </ol>
+          <h3>폴리우레아 – 지붕 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_14.webp" alt="지붕 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_15.webp" alt="지붕 시공 완료 사진" loading="lazy">
+          </div>
+          <h3>폴리우레아 – 지붕 시공 완료 → 두께 검측</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_16.webp" alt="시공 후 도막 두께를 재는 사진" loading="lazy">
+          </div>
+        </div>
+
+        <div class="proc-panel" id="proc-floor">
+          <h3>폴리우레아 – 기타 바닥 및 계단 시공 공정</h3>
+          <ol class="proc-steps n-5">
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_17.webp" alt="" loading="lazy"><b>1차 공정</b><span>바탕면 균열 보수 (백업제 충진 및 브이커팅)</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_18.webp" alt="" loading="lazy"><b>2차 공정</b><span>폴리우레아 하도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_19.webp" alt="" loading="lazy"><b>3차 공정</b><span>바탕 조정</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_20.webp" alt="" loading="lazy"><b>4차 공정</b><span>폴리우레아 중도</span></li>
+            <li><img src="https://www.pentech.kr/images/technology/list_05/step_21.webp" alt="" loading="lazy"><b>5차 공정</b><span>폴리우레아 상도 (차열)</span></li>
+          </ol>
+          <h3>폴리우레아 – 기타 바닥 및 계단 시공 완료</h3>
+          <div class="proc-done">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_22.webp" alt="바닥 및 계단 시공 완료 사진" loading="lazy">
+            <img src="https://www.pentech.kr/images/technology/list_05/step_23.webp" alt="바닥 및 계단 시공 완료 사진" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 적용 사례 -->
+    <section class="tech-part pale-band" id="polyurea-cases">
+      <div class="wrap">
+        <p class="tech-kicker">적용 사례</p>
+        <h2 class="tech-h">폴리우레아 시공 사례</h2>
+        <ul class="case-list">
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_05/example_01.webp" alt="" loading="lazy"><figcaption>광주시민체육관 야외 수영장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_05/example_02.webp" alt="" loading="lazy"><figcaption>실내수영장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_05/example_03.webp" alt="" loading="lazy"><figcaption>호원고등학교 지하주차장</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_05/example_04.webp" alt="" loading="lazy"><figcaption>남동럭비경기장 스탠드 방수</figcaption></figure></li>
+          <li><figure><img src="https://www.pentech.kr/images/technology/list_05/example_05.webp" alt="" loading="lazy"><figcaption>인천환경관리공단 옥상방수</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 성능 및 시험성적, 특허 -->
+    <section class="tech-part" id="polyurea-test">
+      <div class="wrap">
+        <p class="tech-kicker">시험·특허</p>
+        <h2 class="tech-h">주요 성능 항목</h2>
+        <dl class="check-list">
+          <div><dt>인장강도</dt><dd>고하중 환경 대응</dd></div>
+          <div><dt>파단강도</dt><dd>균열 추종 및 구조 보호</dd></div>
+          <div><dt>내약품성</dt><dd>화학 물질 장기 노출 시험 통과</dd></div>
+          <div><dt>내충격성</dt><dd>반복 충격·하중 시험 우수</dd></div>
+        </dl>
+        <p class="tech-note">KS F 4922 폴리우레아 수지 도막방수재 산업표준심의 통과</p>
+
+        <h3 class="tech-sub">성능 및 시험성적</h3>
+        <!-- 원래 사이트 폴리우레아 페이지의 표 제목이 "월터가드 중도", "월터가드 차열상도"로 되어 있고,
+             숫자는 루프가드 페이지 표와 같다. 원래 사이트 그대로 옮겼다. -->
+        <div class="tech-tables">
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>월터가드 중도</caption>
+              <thead><tr><th scope="col">시험항목</th><th scope="col">단위</th><th scope="col">품질기준</th><th scope="col">중도</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">인장강도 (Tensile Strength)</th><td>N/mm²</td><td>1.5 이상</td><td class="ours">3.3</td></tr>
+                <tr><th scope="row">파단시 신장률 (Elongation)</th><td>%</td><td>300 이상</td><td class="ours">618</td></tr>
+                <tr><th scope="row">인열강도 (Tear Strength)</th><td>N/mm</td><td>6.9 이상</td><td class="ours">7.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tech-table-wrap">
+            <table class="tech-table">
+              <caption>월터가드 차열상도</caption>
+              <thead><tr><th scope="col">시험항목</th><th scope="col">단위</th><th scope="col">품질기준</th><th scope="col">중도</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">인장강도 (Tensile Strength)</th><td>N/mm²</td><td>1.5 이상</td><td class="ours">2.3</td></tr>
+                <tr><th scope="row">파단시 신장률 (Elongation)</th><td>%</td><td>300 이상</td><td class="ours">425</td></tr>
+                <tr><th scope="row">인열강도 (Tear Strength)</th><td>N/mm</td><td>6.9 이상</td><td class="ours">7.2</td></tr>
+                <tr><th scope="row">광택 (60°)</th><td>G.U</td><td></td><td class="ours">77</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="tech-sub">폴리우레아 관련 특허</h3>
+        <ul class="patent-list n3">
+          <li><img src="https://www.pentech.kr/images/technology/list_05/cert_01.webp" alt="" loading="lazy"><p>제 10-2340369호 차열특성의 폴리우레아 도막방수재</p></li>
+        </ul>
+        <a class="text-link" href="#cert">특허 및 인증 페이지 바로가기 →</a>
+      </div>
+    </section>
+
+    <!-- 맨 아래 상담 -->
+    <section class="tech-ask">
+      <div class="wrap">
+        <div class="ask-box">
+          <div>
+            <h2>관공서에서 급한 누수·즉시 사용이 필요한 현장이라면 폴리우레아가 정답입니다.</h2>
+            <p>전문 상담 전화 1599-7041</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 및 시공 문의하기</a>
+            <a class="btn" href="#faq/download">자료실 보러가기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 특허 및 인증 | (주)펜테크 (#cert) =============== -->
+    <div class="page page-cert" data-page="cert" data-title="특허 및 인증 | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-cert">
+      <div class="wrap">
+        <p class="sub-visual-title">기술공법</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>기술공법</span>
+          <span aria-current="page">특허 및 인증</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo.svg" alt="">
+        특허 및 인증
+      </h1>
+    </div>
+
+    <!-- 원래 사이트 기술공법 > 특허 및 인증 (2026-12-14 확인). 인증서 사진과 이름은 원래 그대로, 목록은 js/cert-data.js -->
+    <div class="sub-section cert-section">
+      <div class="wrap">
+        <p class="sub-lead center">기술로 증명하고, 인증으로 신뢰를 완성합니다</p>
+        <div class="case-tabs center" id="cert-tabs" role="group" aria-label="종류 고르기"></div>
+        <ul class="cert-list" id="cert-list"></ul>
+      </div>
+    </div>
+    </div>
+
+    <!-- =============== 시공사례 | (주)펜테크 (#cases) =============== -->
+    <div class="page page-cases" data-page="cases" data-title="시공사례 | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-cases">
+      <div class="wrap">
+        <p class="sub-visual-title">시공사례</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>시공사례</span>
+          <span aria-current="page">시공 영상</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">실제 시공으로 확인하는 펜테크의 공법</h1>
+    </div>
+
+    <!-- 부위 버튼 + 소제목별 영상 -->
+    <section class="sub-section">
+      <div class="wrap">
+        <p class="sub-lead center">보고 싶은 곳을 누르세요. 영상을 누르면 유튜브(옥상남TV)에서 열립니다.</p>
+        <div class="case-tabs center" id="video-tabs" role="group" aria-label="부위 고르기"></div>
+        <h2 class="sub-title" id="video-part-title" aria-live="polite">지붕방수(루프가드) 영상 14개</h2>
+        <div id="video-list"></div>
+
+        <div class="more-video">
+          <p>더 많은 영상은 옥상남TV 채널에 있습니다.</p>
+          <a class="btn" href="https://www.youtube.com/@roofmanTV/videos" target="_blank" rel="noopener">옥상남TV 채널 가기</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 검사 시스템 (에어레카) | (주)펜테크 (#inspect) =============== -->
+    <div class="page page-inspect" data-page="inspect" data-title="검사 시스템 (에어레카) | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-cases">
+      <div class="wrap">
+        <p class="sub-visual-title">시공사례</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>시공사례</span>
+          <span aria-current="page">검사 시스템 (에어레카)</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">검사 시스템 (에어레카)</h1>
+    </div>
+
+    <!-- 소개: 원래 사이트 회사소개 페이지의 글 -->
+    <section class="sub-section">
+      <div class="wrap intro">
+        <img loading="lazy" src="https://www.pentech.kr/images/about/company/s04_01.webp" alt="드론이 아파트 외벽을 촬영하는 모습">
+        <div>
+          <h2>AI와 드론이 결합한<br>건물 균열 진단의 새로운 기준,<br>에어레카(Aireka)</h2>
+          <p>펜테크는 드론과 AI 기술을 융합한 외벽 균열 진단 시스템 ‘에어레카(Aireka)’를 개발하였습니다.</p>
+          <p>에어레카(Aireka)는 건물 외벽의 균열과 위험 요소를 자동으로 탐지·분석하여 기존의 육안 점검 방식이 가진 한계를 넘어 더 빠르고, 더 정확하며, 더 안전한 건물 유지관리 환경을 제공합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진단 순서: 원래 사이트 월터가드 페이지 "AI 균열진단 시스템과의 결합" -->
+    <section class="sub-section pale-band">
+      <div class="wrap">
+        <h2 class="sub-title">이렇게 진단합니다</h2>
+        <ol class="steps">
+          <li><h3>드론 촬영</h3><p>드론 촬영 + AI 균열 분석</p></li>
+          <li><h3>AI 균열 분석</h3><p>균열 위치·길이·심각도 자동 분석</p></li>
+          <li><h3>보수 범위 결정</h3><p>보수 범위 과잉·누락 방지</p></li>
+          <li><h3>전후 비교 리포트</h3><p>시공 전·후 비교 감리 리포트 제공</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 진단 다음: 월터가드 -->
+    <section class="sub-section">
+      <div class="wrap">
+        <h2 class="sub-title">진단한 다음에는 월터가드로 보수합니다</h2>
+        <p class="sub-lead">월터가드 공법은 AI 균열진단 시스템과 결합해 외벽 균열을 보수합니다.</p>
+        <p class="mt-20"><a class="more" href="#wall">월터가드 자세히 보기</a></p>
+
+        <div class="ask-box mt-72">
+          <div>
+            <h2>우리 건물 외벽도 진단받을 수 있을까요?</h2>
+            <p>전화나 온라인으로 편하게 문의하세요.</p>
+          </div>
+          <div class="btns">
+            <a class="btn call" href="#inquiry/estimate">견적 문의하기</a>
+            <a class="btn" href="tel:1599-7041">전화 1599-7041</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 자주 묻는 질문 · 자료 다운로드 | (주)펜테크 (#faq) =============== -->
+    <div class="page page-faq" data-page="faq" data-title="자주 묻는 질문 · 자료 다운로드 | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-contact">
+      <div class="wrap">
+        <p class="sub-visual-title">시공문의</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>시공문의</span>
+          <span aria-current="page">자주 묻는 질문</span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 원래 사이트 시공문의 > 자주묻는질문, 다운로드 두 쪽. 문의 양식은 inquiry.html에 따로 있다. (2026-12-14 나눔) -->
+    <div class="sub-section" id="faq-faq">
+      <div class="wrap">
+        <h1 class="page-title">자주 묻는 질문</h1>
+        <p class="sub-lead center">현장에 맞는 정확한 상담으로 최적의 시공 해법을 제안합니다</p>
+        <div class="case-tabs center" id="faq-tabs" role="group" aria-label="공법 고르기"></div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </div>
+
+    <section class="sub-section pale-band" id="faq-download">
+      <div class="wrap">
+        <h2 class="sub-title">자료 다운로드</h2>
+        <p class="sub-lead">현장에 맞는 최적의 보수·방수 제안서를 제공합니다</p>
+        <ul class="down-list" id="down-list"></ul>
+
+        <!-- 답을 못 찾은 분이 바로 문의로 갈 수 있게 -->
+        <div class="cta-box">
+          <div>
+            <h2>찾으시는 답이 없나요?</h2>
+            <p>양식으로 남기시거나 전화 1599-7041로 문의하세요.</p>
+          </div>
+          <a class="btn call" href="#inquiry/estimate">문의하기</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 문의하기 | (주)펜테크 (#inquiry) =============== -->
+    <div class="page page-inquiry inquiry-main" data-page="inquiry" data-title="문의하기 | (주)펜테크" hidden>
+    <div class="wrap inquiry-in">
+
+      <!-- 왼쪽: 흰 양식 상자 (이 안만 스크롤) -->
+      <div class="inquiry-box">
+        <nav class="inquiry-crumb" aria-label="현재 위치">
+          <a href="#home">처음</a> › <span>시공문의</span> › <span aria-current="page">문의하기</span>
+        </nav>
+        <h1 class="inquiry-title">문의하기</h1>
+        <div class="kind-switch" role="radiogroup" aria-label="문의 종류">
+          <label><input type="radio" name="kind" value="견적문의" form="contact-form" checked><span>견적 문의</span></label>
+          <label><input type="radio" name="kind" value="협약문의" form="contact-form"><span>협약 문의</span></label>
+        </div>
+        <!-- 안내 문구는 원래 견적문의 / 협약 문의 페이지의 제목 그대로 -->
+        <p class="sub-lead" id="kind-lead" aria-live="polite">시공 전 궁금한 사항을 빠르게 확인하실 수 있습니다</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="c-row">
+            <label for="c-name">담당자명 <i>*</i></label>
+            <input id="c-name" name="name" type="text" placeholder="담당자명을 입력해 주세요." autocomplete="name" required>
+          </div>
+          <div class="c-row">
+            <label for="c-company">업체명 <i>*</i></label>
+            <input id="c-company" name="company" type="text" placeholder="업체명을 입력해 주세요." autocomplete="organization" required>
+          </div>
+          <div class="c-row">
+            <label for="c-tel">연락처 <i>*</i></label>
+            <input id="c-tel" name="tel" type="tel" placeholder="연락처를 입력해 주세요." autocomplete="tel" required>
+          </div>
+          <div class="c-row">
+            <label for="c-email">이메일 <i>*</i></label>
+            <input id="c-email" name="email" type="email" placeholder="이메일 주소를 입력해 주세요." autocomplete="email" required>
+          </div>
+          <div class="c-row c-top">
+            <label for="c-content">문의내용 <i>*</i></label>
+            <textarea id="c-content" name="content" rows="7" placeholder="문의내용을 입력해 주세요." required></textarea>
+          </div>
+          <div class="c-row">
+            <label for="c-file">파일 업로드</label>
+            <div class="c-file">
+              <input id="c-file" name="file" type="file">
+              <small>건물 사진이나 도면이 있으면 함께 올려 주세요. (선택)</small>
+            </div>
+          </div>
+          <label class="c-agree">
+            <input type="checkbox" name="privacy" required>
+            <span><b>(필수) 개인정보 수집에 동의합니다.</b> 문의에 대한 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</span>
+          </label>
+          <p class="c-msg" role="alert"></p>
+          <button type="submit" class="btn call c-submit">문의하기</button>
+        </form>
+      </div>
+
+      <!-- 오른쪽: 남색 전화 상자 (움직이지 않음) -->
+      <aside class="inquiry-side">
+        <div class="call-box" role="group" aria-label="전화 상담">
+          <p>양식 작성이 어려우시면<br>전화로 편하게 문의하세요.</p>
+          <a href="tel:1599-7041">1599-7041</a>
+        </div>
+        <a class="inquiry-faq" href="#faq">자주 묻는 질문 보기 →</a>
+      </aside>
+    </div>
+    </div>
+
+    <!-- =============== CEO 인사말 | (주)펜테크 (#ceo) =============== -->
+    <div class="page page-ceo" data-page="ceo" data-title="CEO 인사말 | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-about">
+      <div class="wrap">
+        <p class="sub-visual-title">회사소개</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>회사소개</span>
+          <span aria-current="page">CEO 인사말</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">
+        <img loading="lazy" src="https://www.pentech.kr/images/technology/technology_logo.svg" alt="">
+        CEO 인사말
+      </h1>
+    </div>
+
+    <!-- 글과 사진은 모두 원래 사이트 CEO 인사말 페이지 그대로 (2026-12-15 옮김).
+         원래 사이트의 흐르는 "PAINT TECHNOLOGY" 글씨는 꾸밈이라 뺐다. -->
+    <section class="tech-part ceo">
+      <div class="wrap">
+        <p class="tech-kicker">CEO MESSAGE</p>
+        <h2 class="tech-h">AI로 건물을 읽고, <em>기술로 내일을 지키다.</em></h2>
+        <div class="ceo-text">
+          <p>펜테크는 ‘기술로 건물을 지키는 기업’이라는 분명한 목표 아래 더 안전하고 지속 가능한 도시를 만드는 길을 선택했습니다.</p>
+          <p>우리는 현장에서 쌓아온 경험과 진정성을 기반으로 AI·드론 기반 진단 기술과 보수 기술을 결합하여 건물 관리의 새로운 표준을 만들어가고 있습니다.</p>
+          <p>펜테크는 앞으로도 정직한 기술, 공정한 파트너십, 그리고 ESG 정신을 실천하는 건강한 혁신 기업으로 성장하겠습니다.</p>
+          <p>고객 여러분의 신뢰에 깊이 감사드리며, 펜테크는 변함없이 건물의 내일을 지키는 기업이 되겠습니다.</p>
+          <p>감사합니다.</p>
+        </div>
+
+        <div class="ceo-main">
+          <img loading="lazy" src="https://www.pentech.kr/images/about/ceo/s02_00.webp" alt="(주)펜테크 대표이사 김진수">
+          <p class="ceo-name">(주)펜테크 <br>대표이사 <strong>김진수</strong></p>
+        </div>
+
+        <ul class="ceo-photos">
+          <li><img src="https://www.pentech.kr/images/about/ceo/s02_01.webp" alt="" loading="lazy"></li>
+          <li><img src="https://www.pentech.kr/images/about/ceo/s02_02.webp" alt="" loading="lazy"></li>
+          <li><img src="https://www.pentech.kr/images/about/ceo/s02_03.webp" alt="" loading="lazy"></li>
+          <li><img src="https://www.pentech.kr/images/about/ceo/s02_04.webp" alt="" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 협약사 리스트 | (주)펜테크 (#partner) =============== -->
+    <div class="page page-partner" data-page="partner" data-title="협약사 리스트 | (주)펜테크" hidden>
+    <!-- 위쪽 큰 사진과 경로 (원래 사이트 모양) -->
+    <div class="sub-visual bg-partner">
+      <div class="wrap">
+        <p class="sub-visual-title">협력기업</p>
+      </div>
+      <nav class="crumb" aria-label="현재 위치">
+        <div class="wrap">
+          <a href="#home" class="crumb-home">처음</a>
+          <span>협력기업</span>
+          <span aria-current="page">협약사 리스트</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <h1 class="page-title">협약사 리스트</h1>
+    </div>
+
+    <!-- 원래 사이트: 지역을 고르고 "검색"을 눌러야 했고 "엑셀 다운로드"가 있었다.
+         바꾼 점: 지역 버튼을 누르면 바로 바뀐다. 검색·엑셀 버튼은 없앴다. (수정 요청 1번) -->
+    <section class="sub-section partner-section">
+      <div class="wrap">
+        <p class="sub-lead center">함께 성장해온 펜테크의 협력 파트너들</p>
+        <p class="partner-guide center">지역을 누르면 그 지역 협약사만 보입니다. 전화번호를 누르면 바로 전화가 연결됩니다.</p>
+        <div class="case-tabs center region-tabs" id="region-tabs" role="group" aria-label="지역 고르기"></div>
+
+        <h2 class="region-count" id="region-count" aria-live="polite"><b>전체</b> 92곳</h2>
+        <table class="partner-table">
+          <caption class="sr-only">지역별 협약사 이름, 전화번호, 주소</caption>
+          <thead>
+            <tr><th scope="col">번호</th><th scope="col">지역</th><th scope="col">협약사명</th><th scope="col">전화번호</th><th scope="col">주소</th></tr>
+          </thead>
+          <tbody id="partner-rows"></tbody>
+        </table>
+
+        <!-- 협약 문의로 가는 길 (수정 요청 4번: 협약 문의는 협약사 리스트에서도 갈 수 있게) -->
+        <div class="cta-box">
+          <div>
+            <h2>펜테크의 협약사가 되어 주세요</h2>
+            <p>지속가능한 상생을 위한 협력 파트너를 기다립니다</p>
+          </div>
+          <a class="btn call" href="#inquiry/partner">협약 문의하기</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- =============== 에어레카 프로젝트 50 신청 | (주)펜테크 (#apply) =============== -->
+    <div class="page page-apply apply-main" data-page="apply" data-title="에어레카 프로젝트 50 신청 | (주)펜테크" hidden>
+    <div class="wrap apply-in">
+
+      <!-- 왼쪽: 프로젝트 50 안내 -->
+      <div class="apply-side">
+        <a class="apply-back" href="#home/p50">← 메인으로</a>
+        <p class="apply-chip">에어레카 프로젝트 50 전용</p>
+        <h1 id="side-title">에어레카 <br>프로젝트 50 신청</h1>
+        <dl class="side-facts">
+          <div><dt>대상</dt><dd>2027년 외벽 균열 보수·재도장 예정 단지</dd></div>
+          <div><dt>선정</dt><dd>50개 단지</dd></div>
+          <div><dt>혜택</dt><dd>에어레카 1차 서비스 무료</dd></div>
+          <div><dt>접수</dt><dd>선착순 접수 후 심사</dd></div>
+        </dl>
+        <a class="more" href="#inspect">진단 방법 보기</a>
+        <div class="side-other">
+          <p>일반 상담·견적·협약 문의는<br>이 양식이 아니라 문의하기에서 받습니다.</p>
+          <a href="#inquiry/estimate">문의하기로 가기 →</a>
+        </div>
+        <p class="side-tel">전화 신청 <a href="tel:1599-7041">1599-7041</a></p>
+      </div>
+
+      <!-- 오른쪽: 신청 양식 (세 단계로 묶음) -->
+      <div class="apply-box">
+        <form class="apply-form" id="apply-form" novalidate>
+          <p class="apply-note"><i>*</i> 표시는 꼭 적어 주세요.</p>
+
+          <fieldset>
+            <legend><span>1</span>단지 정보</legend>
+            <div class="a-field">
+              <label for="a-company">단지명 (업체명) <i>*</i></label>
+              <input id="a-company" name="company" type="text" placeholder="예) OO아파트" autocomplete="organization" required>
+            </div>
+            <div class="a-field">
+              <span class="a-label" id="a-work-label">2027년 예정 공사</span>
+              <div class="a-checks" role="group" aria-labelledby="a-work-label">
+                <label><input type="checkbox" name="work" value="외벽 균열 보수"><span>외벽 균열 보수</span></label>
+                <label><input type="checkbox" name="work" value="재도장"><span>재도장</span></label>
+              </div>
+            </div>
+            <div class="a-field">
+              <label for="a-content">소재지와 예정 시기 <i>*</i></label>
+              <textarea id="a-content" name="content" rows="4" placeholder="예) 경기도 OO시, 2027년 봄 예정" required></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>2</span>담당자 정보</legend>
+            <div class="a-two">
+              <div class="a-field">
+                <label for="a-name">담당자명 <i>*</i></label>
+                <input id="a-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="a-field">
+                <label for="a-tel">연락처 <i>*</i></label>
+                <input id="a-tel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="a-field">
+              <label for="a-email">이메일 <i>*</i></label>
+              <input id="a-email" name="email" type="email" placeholder="example@email.com" autocomplete="email" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>3</span>자료와 동의</legend>
+            <div class="a-field">
+              <label for="a-file">현장 사진·도면 (선택)</label>
+              <input id="a-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.hwp,.doc,.docx,.xls,.xlsx,.zip">
+              <small class="a-hint">1개, 10MB 이하 · PDF, JPG, PNG, HWP, DOC, XLS, ZIP</small>
+            </div>
+            <label class="a-agree">
+              <input type="checkbox" name="privacy" required>
+              <span>개인정보 수집·이용에 동의합니다. <i>*</i></span>
+            </label>
+            <details class="a-policy">
+              <summary>수집하는 내용 보기</summary>
+              <ul>
+                <li><b>목적</b> 에어레카 프로젝트 50 신청 접수와 결과 안내</li>
+                <li><b>항목</b> 단지명(업체명), 담당자명, 연락처, 이메일, 적어 주신 내용, 올린 파일</li>
+                <li><b>기간</b> 신청 응대가 끝나면 파기합니다.</li>
+                <li><b>거부</b> 동의하지 않으실 수 있으나, 그러면 신청을 받을 수 없습니다.</li>
+              </ul>
+            </details>
+          </fieldset>
+
+          <p class="a-msg" role="alert"></p>
+          <button type="submit" class="btn a-submit">신청 내용 확인하기</button>
+        </form>
+
+        <!-- 확인 화면 -->
+        <section class="a-check" id="a-check" hidden aria-labelledby="a-check-title">
+          <h2 id="a-check-title" tabindex="-1">이대로 신청할까요?</h2>
+          <dl id="a-check-list"></dl>
+          <p class="a-done" id="a-done" role="status"></p>
+          <div class="a-check-btns">
+            <button type="button" class="btn" id="a-back">고치기</button>
+            <button type="button" class="btn a-submit" id="a-send">신청하기</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
