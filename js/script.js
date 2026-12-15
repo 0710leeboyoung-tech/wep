@@ -325,7 +325,7 @@ function closeMenus(except) {
 function readyMenu() {
   const nav = document.querySelector("#nav");
   const menuBtn = document.querySelector(".menu-btn");
-  const isWide = () => matchMedia("(min-width: 1041px)").matches;
+  const isWide = () => true; // 화면을 1415px로 고정해서 늘 넓은 화면
   const closeNav = () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); };
 
   nav.querySelectorAll(":scope > ul > li").forEach((li) => {
@@ -505,7 +505,7 @@ if (vTabs && vTrack) {
   let vTimer = null;
 
   // 한 화면에 보이는 영상 수: PC 3개, 태블릿 2개, 휴대폰 1개
-  const perView = () => (matchMedia("(max-width: 720px)").matches ? 1 : matchMedia("(max-width: 1040px)").matches ? 2 : 3);
+  const perView = () => 3; // 화면을 1415px로 고정해서 늘 3장
   const last = () => Math.max(list.length - perView(), 0);
 
   const move = (n) => {
@@ -659,7 +659,7 @@ function slideCases(box, list) {
   let at = 0;
 
   // 한 화면에 보이는 사진 수: PC·태블릿 3장, 휴대폰 1장
-  const perView = () => (matchMedia("(max-width: 720px)").matches ? 1 : 3);
+  const perView = () => 3; // 화면을 1415px로 고정해서 늘 3장
   const last = () => Math.max(list.length - perView(), 0);
 
   // n번째 사진부터 보여 준다. 끝에서 넘기면 처음으로, 처음에서 뒤로 가면 끝으로 간다.
